@@ -1,4 +1,4 @@
-import { Flex, Form } from "antd";
+import { Button, Flex, Form } from "antd";
 import { FloatingLabelInput } from "../UI/FloatLabelInput";
 import type { FC } from "react";
 import type { RegistrationComponentProps } from "./types";
@@ -22,6 +22,9 @@ const RegistrationComponent: FC<RegistrationComponentProps> = ({ form }) => {
           <Form.Item<RegistrationFormI> name='name'>
             <FloatingLabelInput label="Имя"/>
           </Form.Item>
+          <Button type="primary">
+            Регистрация
+          </Button>
         </Flex>
       </Form>
     </Flex>
