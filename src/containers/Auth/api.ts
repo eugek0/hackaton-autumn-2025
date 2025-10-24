@@ -1,10 +1,10 @@
-import { fetchBaseQuery } from "@reduxjs/toolkit/query";
 import { createApi } from "@reduxjs/toolkit/query/react";
 import type { GetProfileResponse, LoginPayload, RegisterPayload } from "./types";
+import { fetchMainBaseQuery } from "@/core/store";
 
 export const authApi = createApi({
   reducerPath: "auth",
-  baseQuery: fetchBaseQuery({ baseUrl: "/auth" }),
+  baseQuery: fetchMainBaseQuery("/auth"),
   endpoints: (builder) => ({
     register: builder.mutation<void, RegisterPayload>({
       query: (body) => ({
