@@ -13,7 +13,7 @@ $online-green: #52C41A;
 }
 
 .header {
-  background: $rostelecom-light-blue;
+  background: white;
   color: $white;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
   position: sticky;
@@ -35,86 +35,7 @@ $online-green: #52C41A;
   text-decoration: none;
 
   .logo-img {
-    height: 66px;
+    height: 36px;
     width: auto;
   }
-}
-
-.header-menu {
-  display: flex;
-  gap: 2.5rem;
-  flex: 1;
-  justify-content: center;
-}
-
-.header-menu-item {
-  color: $white;
-  text-decoration: none;
-  font-weight: 500;
-  font-size: 1.05rem;
-  padding: 0.5rem 0;
-  transition: color 0.2s ease;
-
-  &:hover {
-    color: $rostelecom-orange;
-  }
-
-  &.active {
-    color: $rostelecom-orange;
-    font-weight: 600;
-    position: relative;
-    &::after {
-      content: '';
-      position: absolute;
-      bottom: -8px;
-      left: 0;
-      width: 100%;
-      height: 3px;
-      background: $rostelecom-orange;
-      border-radius: 2px;
-    }
-  }
-}
-
-
-.header-akk {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px; // расстояние между аватаром и текстом
-  text-align: center;
-}
-
-.user-avatar {
-  position: relative;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  overflow: hidden;
-  border: 3px solid $white;
-  background: linear-gradient(135deg, #FF8A65, $rostelecom-orange);
-
-  .avatar-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-}
-
-.user-info {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  line-height: 1.3;
-}
-
-.user-name {
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: $white;
-}
-
-.user-email {
-  font-size: 0.8rem;
-  color: rgba($white, 0.8);
 }

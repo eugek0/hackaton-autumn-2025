@@ -6,16 +6,15 @@ $link-color: #BBBBBB;
 $link-underline: #888888;
 
 .footer {
-  position: fixed;
   bottom: 0;
   left: 0;
   right: 0;
   z-index: 1000;
   background: $bg-gray;
-  height: 140px;
-  background-color: $bg-gray;
+  height: 50px;
+  background-color: $text-white;
   color: $text-light;
-  padding: 2rem 0;
+  margin: 2rem 0;
   font-size: 0.875rem;
   line-height: 1.5;
 }
@@ -42,9 +41,10 @@ $link-underline: #888888;
 }
 
 .copyright {
+  
   margin: 0 0 1.5rem;
-  font-weight: 600;
-  color: $text-white;
+  font-weight: 400;
+  color: rgba(16, 24, 40, .5);
   line-height: 1.4;
   font-size: 0.875rem;
 
@@ -58,18 +58,25 @@ $link-underline: #888888;
   margin: 0 0 1.3rem;
   color: $text-light;
   font-size: 0.875rem;
+  min-width: 540px;
 }
-
-.privacy {
-  margin: 0;
-  font-size: 0.8rem;
-  color: $text-gray;
+.footer-right{
+  display: flex;
+  flex-direction: column;
+  align-items: end; 
 }
 
 .footer-right-text {
   margin: 0;
-  font-size: 2.4rem;
+  font-size: 1rem;
   font-weight: 600;
-  color: $text-white;
+  color: $text-light;
   text-align: right;
+}
+
+.footer-right-number {
+  margin-top: 4px;
+  color: black;
+  line-height: 1.5;
+  font-size: 1.6rem;
 }
