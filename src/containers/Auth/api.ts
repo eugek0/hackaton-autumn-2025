@@ -1,6 +1,6 @@
 import { createApi } from "@reduxjs/toolkit/query/react";
 import type { GetProfileResponse, LoginPayload, RegisterPayload } from "./types";
-import fetchMainBaseQuery from "@/core/store/utils/fetchMainBaseQuery";
+import { fetchMainBaseQuery } from "@/core/store";
 
 export const authApi = createApi({
   reducerPath: "auth",

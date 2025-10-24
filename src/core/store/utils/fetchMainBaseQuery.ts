@@ -11,7 +11,7 @@ const baseQuery = fetchBaseQuery({
   credentials: "include",
 });
 
-const fetchMainBaseQuery =
+export const fetchMainBaseQuery =
   (basePath: string): BaseQueryFn<string | FetchArgs, unknown, FetchBaseQueryError> =>
   async (args, api, extraOptions) => {
     const updatedArgs: string | FetchArgs =
@@ -39,5 +39,3 @@ const fetchMainBaseQuery =
 
     return result;
   };
-
-export default fetchMainBaseQuery;
