@@ -2,7 +2,7 @@ import { Button, Flex, Form, Typography } from "antd";
 import type { FC } from "react";
 import styles from "./styles.module.scss";
 import { Link } from "react-router-dom";
-import { REGISTRATION_ROUTE, RESET_PASSWORD_ROUTE } from "@/utils/routes";
+import { REGISTRATION_ROUTE, SEND_REQUEST_TO_CHANGE_PASSWORD_ROUTE } from "@/utils/routes";
 import type { LoginComponentProps } from "./types";
 import type { LoginFormI } from "@/containers/Auth/Login/types";
 import { FloatingLabelInput } from "../../UI/FloatLabelInput";
@@ -26,7 +26,7 @@ const LoginComponent: FC<LoginComponentProps> = ({ form }) => {
             <Link to={REGISTRATION_ROUTE} className={styles["link"]}>
               Нет аккаунта? Зарегистрируйтесь
             </Link>
-            <Link to={RESET_PASSWORD_ROUTE} className={styles["link"]}>
+            <Link to={SEND_REQUEST_TO_CHANGE_PASSWORD_ROUTE} className={styles["link"]}>
               Забыли пароль?
             </Link>
           </Flex>

@@ -1,3 +1,5 @@
+// TODO переписать с декомпозицией 
+
 .form {
   background: #fff;
   padding: 48px 56px;
@@ -8,10 +10,6 @@
   flex-direction: column;
   gap: 20px;
   transition: all 0.3s ease;
-
-  &:hover {
-    box-shadow: 0 12px 36px rgba(119, 0, 255, 0.15);
-  }
 
   h2 {
     margin-bottom: 24px;
@@ -28,7 +26,7 @@
     height: 44px;
     font-weight: 500;
     border-radius: 12px;
-    background-color: $orange;;
+    background-color: $orange;
     border-color: $orange;
     transition: all 0.2s ease;
 
