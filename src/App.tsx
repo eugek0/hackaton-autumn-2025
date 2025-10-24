@@ -1,9 +1,13 @@
-import RegistrationContainer from "./containers/Auth/registration/Registration.container";
-import '@/core/styles/global.scss'
-import '@/core/styles/normalize.scss'
+import "@/core/styles/global.scss";
+import "@/core/styles/normalize.scss";
+import { Outlet } from "react-router-dom";
 
 function App() {
-    return <><RegistrationContainer/></>;
+  return (
+    <>
+      <Outlet />
+    </>
+  );
 }
 
 export default App;

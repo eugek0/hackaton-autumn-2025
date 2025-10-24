@@ -1,11 +1,11 @@
 import { Button, Flex, Form, Typography } from "antd";
-import { FloatingLabelInput } from "../UI/FloatLabelInput";
+import { FloatingLabelInput } from "../../UI/FloatLabelInput";
 import type { FC } from "react";
-import type { RegistrationComponentProps } from "./types";
 import type { RegistrationFormI } from "@/containers/Auth/registration/types";
 import styles from "./styles.module.scss";
 import { Link } from "react-router-dom";
 import { LOGIN_ROUTE } from "@/utils/routes";
+import type { RegistrationComponentProps } from "./types";
 
 const RegistrationComponent: FC<RegistrationComponentProps> = ({ form }) => {
   return (

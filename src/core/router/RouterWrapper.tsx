@@ -1,15 +1,21 @@
+import { createBrowserRouter, Navigate, RouterProvider, type RouteObject } from "react-router-dom";
+import { useAppSelector } from "../hooks";
+import { isAuthenticatedSelector } from "@/containers/Auth/selectors";
+import { authRoutes, unAuthRoutes } from "./routes";
 import App from "@/App";
-import {
-  createBrowserRouter,
-  RouterProvider,
-  type RouteObject,
-} from "react-router-dom";
 
 const RouterWrapper = () => {
+  const isAuth = useAppSelector(isAuthenticatedSelector);
+
   const routes: RouteObject[] = [
     {
       path: "/",
       element: <App />,
+      children: isAuth ? authRoutes : unAuthRoutes,
+    },
+    {
+      path: "*",
+      element: <Navigate to="/" replace />,
     },
   ];
 
@@ -19,4 +25,3 @@ const RouterWrapper = () => {
 };
 
 export default RouterWrapper;
-
