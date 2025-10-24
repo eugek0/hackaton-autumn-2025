@@ -2,10 +2,10 @@ import { Button, Flex, Form, Typography } from "antd";
 import type { FC } from "react";
 import styles from "./styles.module.scss";
 import { Link } from "react-router-dom";
-import { REGISTRATION_ROUTE } from "@/utils/routes";
+import { REGISTRATION_ROUTE, RESET_PASSWORD_ROUTE } from "@/utils/routes";
 import type { LoginComponentProps } from "./types";
 import type { LoginFormI } from "@/containers/Auth/Login/types";
-import { FloatingLabelInput } from "../UI/FloatLabelInput";
+import { FloatingLabelInput } from "../../UI/FloatLabelInput";
 
 const LoginComponent: FC<LoginComponentProps> = ({ form }) => {
   return (
@@ -22,9 +22,12 @@ const LoginComponent: FC<LoginComponentProps> = ({ form }) => {
             <FloatingLabelInput type="password" label="Пароль" />
           </Form.Item>
           <Button type="primary">Войти</Button>
-          <Flex align="center" justify="center">
+          <Flex vertical align="center">
             <Link to={REGISTRATION_ROUTE} className={styles["link"]}>
               Нет аккаунта? Зарегистрируйтесь
+            </Link>
+            <Link to={RESET_PASSWORD_ROUTE} className={styles["link"]}>
+              Забыли пароль?
             </Link>
           </Flex>
         </Flex>

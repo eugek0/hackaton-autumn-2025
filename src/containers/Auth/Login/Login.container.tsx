@@ -1,4 +1,4 @@
-import LoginComponent from "@/components/Login/Login.component";
+import LoginComponent from "@/components/Auth/Login/Login.component";
 import { useForm } from "antd/es/form/Form";
 import type { LoginFormI } from "./types";
 
