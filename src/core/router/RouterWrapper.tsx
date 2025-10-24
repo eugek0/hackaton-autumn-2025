@@ -1,7 +1,7 @@
 import { createBrowserRouter, Navigate, RouterProvider, type RouteObject } from "react-router-dom";
-import { useAppSelector } from "../hooks";
 import { isAuthenticatedSelector } from "@/containers/Auth/selectors";
 import { authRoutes, unAuthRoutes } from "./routes";
+import { useAppSelector } from "../hooks";
 import App from "@/App";
 
 const RouterWrapper = () => {
@@ -15,7 +15,7 @@ const RouterWrapper = () => {
     },
     {
       path: "*",
-      element: <Navigate to="/" replace />,
+      element: <Navigate to="/auth/login" replace />,
     },
   ];
 
