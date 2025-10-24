@@ -1,5 +1,5 @@
 import App from "@/App"
-import type { RouteObject } from "react-router-dom"
+import { createBrowserRouter, RouterProvider, type RouteObject } from "react-router-dom"
 
 
 const RouterWrapper = () => {
@@ -9,4 +9,10 @@ const RouterWrapper = () => {
             element: <App />,
         }
     ]
+
+    const router = createBrowserRouter(routes)
+
+    return <RouterProvider router={router}/>
 }
+
+export default RouterWrapper;
