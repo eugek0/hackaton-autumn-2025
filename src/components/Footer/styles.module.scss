@@ -1,0 +1,75 @@
+$bg-gray: #555555;
+$text-light: #BBBBBB;
+$text-white: #FFFFFF;
+$text-gray: #AAAAAA;
+$link-color: #BBBBBB;
+$link-underline: #888888;
+
+.footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: $bg-gray;
+  height: 140px;
+  background-color: $bg-gray;
+  color: $text-light;
+  padding: 2rem 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.footer-left,
+.footer-center,
+.footer-right {
+  flex: 1;
+  min-width: 280px;
+}
+
+.copyright {
+  margin: 0 0 1.5rem;
+  font-weight: 600;
+  color: $text-white;
+  line-height: 1.4;
+  font-size: 0.875rem;
+
+  br {
+    display: block;
+    margin-bottom: 0.25rem;
+  }
+}
+
+.company {
+  margin: 0 0 1.3rem;
+  color: $text-light;
+  font-size: 0.875rem;
+}
+
+.privacy {
+  margin: 0;
+  font-size: 0.8rem;
+  color: $text-gray;
+}
+
+.footer-right-text {
+  margin: 0;
+  font-size: 2.4rem;
+  font-weight: 600;
+  color: $text-white;
+  text-align: right;
+}

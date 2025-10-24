@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import logo from '/img/logo.png';
+import logo from '/img/logo.svg';
 import avatar from '/img/avatar-svgrepo-com.svg';
 import styles from '../Header/styles.module.scss';
 
