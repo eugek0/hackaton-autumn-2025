@@ -37,9 +37,13 @@
       border-color: $orange;
     }
   }
-}
+  .link {
+    margin-top: 15px;
+    text-decoration: none;
+    color: $text-muted;
 
-// body {
-//   background: linear-gradient(180deg, #f8f8ff 0%, #f2f3f9 100%);
-//   font-family: 'Inter', 'Roboto', sans-serif;
-// }
+    &:hover {
+      color: $orange;
+    }
+  }
+}

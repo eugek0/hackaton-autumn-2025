@@ -1,30 +1,38 @@
-import { Button, Flex, Form } from "antd";
+import { Button, Flex, Form, Typography } from "antd";
 import { FloatingLabelInput } from "../UI/FloatLabelInput";
 import type { FC } from "react";
 import type { RegistrationComponentProps } from "./types";
 import type { RegistrationFormI } from "@/containers/Auth/registration/types";
-import styles from './styles.module.scss'
+import styles from "./styles.module.scss";
+import { Link } from "react-router-dom";
+import { LOGIN_ROUTE } from "@/utils/routes";
 
 const RegistrationComponent: FC<RegistrationComponentProps> = ({ form }) => {
   return (
     <Flex align="center" justify="center" style={{ height: "100vh" }}>
-      <Form className={styles['form']} form={form}>
+      <Form className={styles["form"]} form={form}>
         <Flex vertical>
-          <Form.Item<RegistrationFormI> name='email'>
-            <FloatingLabelInput label="Почта"/>
-          </Form.Item>
-          <Form.Item<RegistrationFormI> name='password'>
-            <FloatingLabelInput type="password" label="Пароль"/>
-          </Form.Item>
-          <Form.Item<RegistrationFormI> name='surname'>
-            <FloatingLabelInput label="Фамилия"/>
-          </Form.Item>
-          <Form.Item<RegistrationFormI> name='name'>
-            <FloatingLabelInput label="Имя"/>
-          </Form.Item>
-          <Button type="primary">
+          <Typography.Title style={{ textAlign: "center" }} level={3}>
             Регистрация
-          </Button>
+          </Typography.Title>
+          <Form.Item<RegistrationFormI> name="email">
+            <FloatingLabelInput label="Почта" />
+          </Form.Item>
+          <Form.Item<RegistrationFormI> name="password">
+            <FloatingLabelInput type="password" label="Пароль" />
+          </Form.Item>
+          <Form.Item<RegistrationFormI> name="surname">
+            <FloatingLabelInput label="Фамилия" />
+          </Form.Item>
+          <Form.Item<RegistrationFormI> name="name">
+            <FloatingLabelInput label="Имя" />
+          </Form.Item>
+          <Button type="primary">Зарегистрироваться</Button>
+          <Flex align="center" justify="center">
+            <Link to={LOGIN_ROUTE} className={styles["link"]}>
+              Уже есть аккаунт?
+            </Link>
+          </Flex>
         </Flex>
       </Form>
     </Flex>
