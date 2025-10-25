@@ -44,6 +44,16 @@ export interface SendRequestResetPasswordPayload {
 export type SendRequestResetPasswordResponse = LoginResponse;
 
 export interface ResetPasswordPayload {
-  activation_link: string;
-  password: string;
+  token: string;
+  new_password: string;
 }
+
+export interface Tokens {
+  access_token: string;
+  refresh_token: string;
+}
+
+export type VerifyEmailResponse = Tokens;
+
+export type RefreshResponse = Tokens;
+

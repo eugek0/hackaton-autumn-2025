@@ -9,7 +9,7 @@ import { FloatingLabelInput } from "../../UI/FloatLabelInput";
 import AuthLeftPanel from "../AuthLeftPanel";
 import Layout from "@/components/Layout/Layout";
 
-const LoginComponent: FC<LoginComponentProps> = ({ form, handleLogin }) => {
+const LoginComponent: FC<LoginComponentProps> = ({ form, handleLogin, isLoading }) => {
   return (
     <Layout>
       <Flex className={styles['container']} align="center" justify="center" style={{ height: "100%" }}>
@@ -28,11 +28,11 @@ const LoginComponent: FC<LoginComponentProps> = ({ form, handleLogin }) => {
               <FloatingLabelInput type="password" label="Пароль" />
             </Form.Item>
 
-            <Button onClick={handleLogin} type="primary" size="large">
+            <Button loading={isLoading} onClick={handleLogin} type="primary" size="large">
               Войти
             </Button>
 
-            <Flex vertical align="center" gap={8}>
+            <Flex vertical align="center" gap={8} className={styles["text-link"]}>
               <Link to={REGISTRATION_ROUTE} className={styles["link"]}>
                 Нет аккаунта? Зарегистрируйтесь
               </Link>

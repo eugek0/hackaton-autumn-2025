@@ -1,1 +1,1 @@
-export type BackendService = "auth" | "projects";
+export type BackendService = "auth" | "projects" | "directories";
