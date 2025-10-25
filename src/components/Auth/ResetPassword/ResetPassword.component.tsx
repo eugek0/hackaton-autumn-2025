@@ -7,7 +7,7 @@ import type { ResetPasswordFormI } from "@/containers/Auth/ResetPassword/types";
 
 const ResetPasswordComponent: FC<ResetPasswordProps> = ({ form }) => {
   return (
-    <Flex vertical align="center" justify="center" style={{ height: "100vh" }}>
+    <Flex vertical align="center" justify="center" style={{ height: "100%" }}>
       <Form className={styles.form} form={form}>
         <Typography.Title style={{ textAlign: "center" }} level={3}>
             Смена пароля

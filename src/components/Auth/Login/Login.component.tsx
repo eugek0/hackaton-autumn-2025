@@ -9,7 +9,7 @@ import { FloatingLabelInput } from "../../UI/FloatLabelInput";
 
 const LoginComponent: FC<LoginComponentProps> = ({ form, handleLogin }) => {
   return (
-    <Flex align="center" justify="center" style={{ height: "100vh" }}>
+    <Flex align="center" justify="center" style={{ height: "100%" }}>
       <Form className={styles["form"]} form={form}>
         <Flex vertical>
           <Typography.Title style={{ textAlign: "center" }} level={3}>

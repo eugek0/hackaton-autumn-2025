@@ -6,7 +6,7 @@ import type VerifyEmailFormI from "@/containers/Auth/VerifyEmail/types";
 
 const VerifyEmailComponent: FC<VerifyEmailComponentProps> = ({ form, handleVerifyEmail }) => {
   return (
-    <Flex vertical align="center" justify="center" style={{ height: "100vh" }}>
+    <Flex vertical align="center" justify="center" style={{ height: "100%" }}>
       <Form className={styles.form} form={form}>
         <Typography.Title style={{ textAlign: "center" }} level={3}>
           Подтверждение почты
