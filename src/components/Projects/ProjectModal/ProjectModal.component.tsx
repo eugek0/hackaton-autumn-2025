@@ -69,13 +69,6 @@ export const ProjectModal: FC<ProjectModalProps> = ({ form, ...props }) => {
             >
               <Checkbox />
             </Form.Item>
-            <Form.Item<ProjectModalFields>
-              name="accepted_for_evaluation"
-              label="Принимаемый к оценке"
-              valuePropName="checked"
-            >
-              <Checkbox />
-            </Form.Item>
             {/** TODO: Если accepted_for_forecast */}
             <Form.Item<ProjectModalFields>
               name="accepted_for_evaluation"
