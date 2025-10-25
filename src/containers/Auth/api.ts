@@ -9,6 +9,7 @@ import type {
   SendRequestResetPasswordPayload,
   SendRequestResetPasswordResponse,
   VerifyEmailPayload,
+  VerifyEmailResponse,
 } from "./types";
 import { fetchMainBaseQuery } from "@/core/store/utils/fetchMainBaseQuery";
 
@@ -37,7 +38,7 @@ export const authApi = createApi({
         url: "/profile",
       }),
     }),
-    verifyEmail: builder.mutation<void, VerifyEmailPayload>({
+    verifyEmail: builder.mutation<VerifyEmailResponse, VerifyEmailPayload>({
       query: (body) => ({
         url: "/verify-email",
         method: "POST",

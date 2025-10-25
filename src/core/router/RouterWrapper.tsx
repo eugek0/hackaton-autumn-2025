@@ -2,20 +2,19 @@ import { createBrowserRouter, Navigate, RouterProvider, type RouteObject } from 
 import { isAuthenticatedSelector } from "@/containers/Auth/selectors";
 import { authRoutes, unAuthRoutes } from "./routes";
 import { useAppSelector } from "../hooks";
-import App from "@/App";
+import "@/core/styles/global.scss";
+import "@/core/styles/normalize.scss";
 
 const RouterWrapper = () => {
   const isAuth = useAppSelector(isAuthenticatedSelector);
 
+  const baseRoutes: RouteObject[] = isAuth ? authRoutes : unAuthRoutes;
+
   const routes: RouteObject[] = [
-    {
-      path: "/",
-      element: <App />,
-      children: isAuth ? authRoutes : unAuthRoutes,
-    },
+    ...baseRoutes,
     {
       path: "*",
-      element: <Navigate to="/auth/login" replace />,
+      element: isAuth ? <Navigate to="/" replace /> : <Navigate to="/auth/login" replace />,
     },
   ];
 

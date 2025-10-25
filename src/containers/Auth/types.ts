@@ -46,3 +46,8 @@ export interface ResetPasswordPayload {
   activation_link: string;
   password: string;
 }
+
+export interface VerifyEmailResponse {
+  access_token: string;
+  refresh_token: string;
+}

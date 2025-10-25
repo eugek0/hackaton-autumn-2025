@@ -8,7 +8,15 @@ import { AUTH_BASE_URL } from "@/core/constants";
 import { isNotification } from "@/core/typeguards";
 
 const baseQuery = fetchBaseQuery({
-  credentials: "include",
+  prepareHeaders: (headers) => {
+    const access = localStorage.getItem("accessToken");
+
+    if (access) {
+      headers.set("authorization", `Bearer ${access}`);
+    }
+
+    return headers;
+  },
 });
 
 export const fetchMainBaseQuery =
@@ -19,7 +27,9 @@ export const fetchMainBaseQuery =
         ? `${AUTH_BASE_URL}${basePath}${args.startsWith("/") ? args : `/${args}`}`
         : {
             ...args,
-            url: `${AUTH_BASE_URL}${basePath}${args.url.startsWith("/") ? args.url : `/${args.url}`}`,
+            url: `${AUTH_BASE_URL}${basePath}${
+              args.url.startsWith("/") ? args.url : `/${args.url}`
+            }`,
           };
 
     let result = await baseQuery(updatedArgs, api, extraOptions);
