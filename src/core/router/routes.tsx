@@ -1,9 +1,17 @@
+import { Projects } from "@/components/Projects";
 import LoginContainer from "@/containers/Auth/Login/Login.container";
 import RegistrationContainer from "@/containers/Auth/registration/Registration.container";
 import ResetPasswordContainer from "@/containers/Auth/ResetPassword/ResetPassword.container";
 import SendResetPasswordContainer from "@/containers/Auth/SendResetPassword/SendResetPassword.container";
 import VerifyEmailContainer from "@/containers/Auth/VerifyEmail/VerifyEmail.container";
-import { LOGIN_ROUTE, PROJECTS_ROUTE, REGISTRATION_ROUTE, RESET_PASSWORD_ROUTE, SEND_REQUEST_TO_CHANGE_PASSWORD_ROUTE, VERIFY_EMAIL_ROUTE } from "@/utils/routes";
+import {
+  LOGIN_ROUTE,
+  PROJECTS_ROUTE,
+  REGISTRATION_ROUTE,
+  RESET_PASSWORD_ROUTE,
+  SEND_REQUEST_TO_CHANGE_PASSWORD_ROUTE,
+  VERIFY_EMAIL_ROUTE,
+} from "@/utils/routes";
 import type { RouteObject } from "react-router-dom";
 
 export const unAuthRoutes: RouteObject[] = [
@@ -17,21 +25,21 @@ export const unAuthRoutes: RouteObject[] = [
   },
   {
     path: SEND_REQUEST_TO_CHANGE_PASSWORD_ROUTE,
-    element: <SendResetPasswordContainer />
+    element: <SendResetPasswordContainer />,
   },
   {
     path: RESET_PASSWORD_ROUTE,
-    element: <ResetPasswordContainer/>
+    element: <ResetPasswordContainer />,
   },
   {
     path: VERIFY_EMAIL_ROUTE,
-    element: <VerifyEmailContainer />
-  }
+    element: <VerifyEmailContainer />,
+  },
 ];
 
 export const authRoutes: RouteObject[] = [
   {
     path: PROJECTS_ROUTE,
-    element: <>aboba</>,
+    element: <Projects />,
   },
 ];
