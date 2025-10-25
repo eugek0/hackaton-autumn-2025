@@ -5,11 +5,12 @@ import { FinancialData } from "../FinancialData/FinancialData.component";
 import styles from "./styles.module.scss";
 import { REQUIRED_RULE } from "@/core/constants/form.constants";
 import { FINANCIAL_RULE } from "../FinancialData/constants";
+import { FORM_INITIAL_VALUES } from "./constants";
 
 export const ProjectModal: FC<ProjectModalProps> = ({ form, hidden, ...props }) => {
   return (
     <Modal width={1200} centered {...props}>
-      <Form form={form}>
+      <Form form={form} initialValues={FORM_INITIAL_VALUES}>
         <Tabs
           items={[
             {
