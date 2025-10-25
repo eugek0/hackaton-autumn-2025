@@ -7,7 +7,7 @@ import type { LoginComponentProps } from "./types";
 import type { LoginFormI } from "@/containers/Auth/Login/types";
 import { FloatingLabelInput } from "../../UI/FloatLabelInput";
 
-const LoginComponent: FC<LoginComponentProps> = ({ form }) => {
+const LoginComponent: FC<LoginComponentProps> = ({ form, handleLogin }) => {
   return (
     <Flex align="center" justify="center" style={{ height: "100vh" }}>
       <Form className={styles["form"]} form={form}>
@@ -21,7 +21,7 @@ const LoginComponent: FC<LoginComponentProps> = ({ form }) => {
           <Form.Item<LoginFormI> name="password">
             <FloatingLabelInput type="password" label="Пароль" />
           </Form.Item>
-          <Button type="primary">Войти</Button>
+          <Button onClick={handleLogin} type="primary">Войти</Button>
           <Flex vertical align="center">
             <Link to={REGISTRATION_ROUTE} className={styles["link"]}>
               Нет аккаунта? Зарегистрируйтесь

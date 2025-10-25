@@ -3,4 +3,5 @@ import type { FormInstance } from "antd";
 
 export interface VerifyEmailComponentProps {
     form: FormInstance<VerifyEmailFormI>
+    handleVerifyEmail: () => void
 }

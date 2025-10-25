@@ -3,4 +3,5 @@ import type { FormInstance } from "antd";
 
 export interface LoginComponentProps {
     form: FormInstance<LoginFormI>
+    handleLogin: () => void
 }

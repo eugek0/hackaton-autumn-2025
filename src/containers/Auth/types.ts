@@ -24,3 +24,14 @@ export interface User {
   lastname: string;
   email: string;
 }
+
+export interface RegisterResponse {
+  activated_link: string;
+}
+
+export type LoginResponse = RegisterResponse;
+
+export interface VerifyEmailPayload {
+  activated_link: string;
+  code: string;
+}

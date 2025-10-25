@@ -1,6 +1,6 @@
 export interface RegistrationFormI {
     email: string
     name: string
-    surname: string
+    lastname: string
     password: string
 }

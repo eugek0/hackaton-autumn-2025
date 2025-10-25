@@ -1,3 +1,3 @@
 export default  interface VerifyEmailFormI {
-    code: number
+    code: string
 }

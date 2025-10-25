@@ -7,7 +7,7 @@ import { Link } from "react-router-dom";
 import { LOGIN_ROUTE } from "@/utils/routes";
 import type { RegistrationComponentProps } from "./types";
 
-const RegistrationComponent: FC<RegistrationComponentProps> = ({ form }) => {
+const RegistrationComponent: FC<RegistrationComponentProps> = ({ form, handleRegistration }) => {
   return (
     <Flex align="center" justify="center" style={{ height: "100vh" }}>
       <Form className={styles["form"]} form={form}>
@@ -21,13 +21,13 @@ const RegistrationComponent: FC<RegistrationComponentProps> = ({ form }) => {
           <Form.Item<RegistrationFormI> name="password">
             <FloatingLabelInput type="password" label="Пароль" />
           </Form.Item>
-          <Form.Item<RegistrationFormI> name="surname">
+          <Form.Item<RegistrationFormI> name="lastname">
             <FloatingLabelInput label="Фамилия" />
           </Form.Item>
           <Form.Item<RegistrationFormI> name="name">
             <FloatingLabelInput label="Имя" />
           </Form.Item>
-          <Button type="primary">Зарегистрироваться</Button>
+          <Button onClick={handleRegistration} type="primary">Зарегистрироваться</Button>
           <Flex align="center" justify="center">
             <Link to={LOGIN_ROUTE} className={styles["link"]}>
               Уже есть аккаунт?
