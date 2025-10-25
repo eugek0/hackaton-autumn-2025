@@ -24,8 +24,8 @@ export const authSlice = createSlice({
     builder.addMatcher(authApi.endpoints.getProfile.matchRejected, (state) => {
       state.isProfileFetching = false;
     });
-    builder.addMatcher(authApi.endpoints.verifyEmail.matchFulfilled, (state, action) => {
-      console.log(action)
+    builder.addMatcher(authApi.endpoints.verifyEmail.matchFulfilled, (_, action) => {
+      console.log(action);
       localStorage.setItem("refreshToken", action.payload.refresh_token);
       localStorage.setItem("accessToken", action.payload.access_token);
     });
