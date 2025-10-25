@@ -24,7 +24,7 @@ const ResetPasswordContainer = () => {
     }
 
     if (params.token) {
-      await resetPassword({ password: values.password, activation_link: params.token });
+      await resetPassword({ new_password: values.password, token: params.token });
       navigate("/auth/login");
     }
   };
