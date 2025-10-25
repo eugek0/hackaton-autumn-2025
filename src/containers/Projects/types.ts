@@ -4,14 +4,28 @@ import type { Month, Notification } from "@/core/types";
 export interface Project {
   idp: string;
   name: string;
-  inn: string;
-  segment_id: string;
+  organization_name: string;
   description: Nullable<string>;
-  project_finances: Record<string, unknown>;
-  stage_id: string;
-  manager_id: string;
-  service_id: string;
-  payment_type_id: string;
+  segment_id: string;
+  stage_id: Nullable<string>;
+  manager_id: Nullable<string>;
+  service_id: Nullable<string>;
+  payment_type_id: Nullable<string>;
+  implementation_probability: Nullable<number>;
+  realization_year: Nullable<string>;
+  industry_solution: boolean;
+  accepted_for_forecast: boolean;
+  implemented_through_dzo: boolean;
+  requires_management_control: boolean;
+  accepted_for_evaluation: Nullable<string>; // Если accepted_for_forecast = true
+  industry_manager_id: Nullable<string>; // Если industry_solution = true
+  project_number: Nullable<string>; // Если industry_solution = true
+  project_finances_cost: ProjectFInancesYears;
+  project_finances_revenue: ProjectFInancesYears;
+  current_status: Nullable<string>;
+  done_in_period: Nullable<string>;
+  plans_next_period: Nullable<string>;
+  system_comment: Nullable<string>;
   created_at: string;
   updated_at: string;
   user_create: string;
