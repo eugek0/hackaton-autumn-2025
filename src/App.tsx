@@ -1,18 +1,12 @@
-import React from 'react';
-import { Outlet } from 'react-router-dom';
-import Header from './components/Header/Header';
-import Footer from './components/Footer/Footer';
-import styles from './App.module.scss';
+import "@/core/styles/global.scss";
+import "@/core/styles/normalize.scss";
+import { Outlet } from "react-router-dom";
 
 function App() {
   return (
-    <div className={styles.app}>
-      <Header />
-      <main className={styles.main}>
-        <Outlet />
-      </main>
-      <Footer />
-    </div>
+    <>
+      <Outlet />
+    </>
   );
 }
 

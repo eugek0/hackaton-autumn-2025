@@ -1,0 +1,47 @@
+// TODO переписать с декомпозицией 
+
+.form {
+  background: #fff;
+  padding: 48px 56px;
+  border-radius: $border-radius;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  width: 380px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  transition: all 0.3s ease;
+
+  h2 {
+    margin-bottom: 24px;
+    font-size: 24px;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  :global(.ant-form-item) {
+    margin-bottom: 18px;
+  }
+
+  :global(.ant-btn-primary) {
+    height: 44px;
+    font-weight: 500;
+    border-radius: 12px;
+    background-color: $orange;
+    border-color: $orange;
+    transition: all 0.2s ease;
+
+    &:hover {
+      background-color: darken($orange, 10%) !important;
+      border-color: darken($orange, 10%) !important;
+    }
+  }
+  .link {
+    margin-top: 15px;
+    text-decoration: none;
+    color: $text-muted;
+
+    &:hover {
+      color: $orange;
+    }
+  }
+}
