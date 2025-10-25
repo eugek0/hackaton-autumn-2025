@@ -1,4 +1,4 @@
-import { Splitter, Typography } from "antd";
+import { Button, Splitter, Typography } from "antd";
 import DirectoryCard from "./DirectoryCard/DirectoryCard";
 import { directories } from "./contants";
 import styles from "./styles.module.scss";
@@ -22,7 +22,11 @@ const DirectoriesComponent: FC<DirectoryComponentProps> = ({ handelSetActiveModa
               min="10%"
               resizable={false}
             >
-              <SettingOutlined onClick={() => handelSetActiveModal(item.value)} />
+              <Button
+                onClick={() => handelSetActiveModal(item.value)}
+                icon={<SettingOutlined />}
+                type="text"
+              />
             </Splitter.Panel>
           </Splitter>
         </DirectoryCard>
