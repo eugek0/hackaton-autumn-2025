@@ -38,6 +38,7 @@ export const FINANCIAL_RULE: [Rule] = [
   {
     required: true,
     message: "Обязательное поле",
+    validateTrigger: "onFinish",
     validator: (_, value) => {
       if (
         isEmpty(value) ||
