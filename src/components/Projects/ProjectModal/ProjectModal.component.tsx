@@ -3,6 +3,7 @@ import { Checkbox, DatePicker, Flex, Form, Input, InputNumber, Modal, Select, Ta
 import type { ProjectModalFields, ProjectModalProps } from "./types";
 import { FinancialData } from "../FinancialData/FinancialData.component";
 import styles from "./styles.module.scss";
+import { REQUIRED_RULE } from "@/core/constants/form.constants";
 
 export const ProjectModal: FC<ProjectModalProps> = ({ form, hidden, ...props }) => {
   return (
@@ -13,16 +14,25 @@ export const ProjectModal: FC<ProjectModalProps> = ({ form, hidden, ...props }) 
             {
               key: "general",
               label: "Основная информация",
+              forceRender: true,
               children: (
                 <Flex gap={10}>
                   <div>
-                    <Form.Item<ProjectModalFields> name="name" label="Проект">
+                    <Form.Item<ProjectModalFields> rules={REQUIRED_RULE} name="name" label="Проект">
                       <Input />
                     </Form.Item>
-                    <Form.Item<ProjectModalFields> name="description" label="Описание">
+                    <Form.Item<ProjectModalFields>
+                      rules={REQUIRED_RULE}
+                      name="description"
+                      label="Описание"
+                    >
                       <Input />
                     </Form.Item>
-                    <Form.Item<ProjectModalFields> name="segment_id" label="Сегмент">
+                    <Form.Item<ProjectModalFields>
+                      rules={REQUIRED_RULE}
+                      name="segment_id"
+                      label="Сегмент"
+                    >
                       <Select />
                     </Form.Item>
                     <Form.Item<ProjectModalFields> name="stage_id" label="Стадия">
@@ -131,6 +141,7 @@ export const ProjectModal: FC<ProjectModalProps> = ({ form, hidden, ...props }) 
             {
               key: "financial",
               label: "Финансовая информация",
+              forceRender: true,
               children: (
                 <Flex gap={15}>
                   <Form.Item<ProjectModalFields> name="project_finances_cost" noStyle>
