@@ -35,3 +35,14 @@ export interface VerifyEmailPayload {
   activated_link: string;
   code: string;
 }
+
+export interface SendRequestResetPasswordPayload {
+  email: string;
+}
+
+export type SendRequestResetPasswordResponse = LoginResponse;
+
+export interface ResetPasswordPayload {
+  activation_link: string;
+  password: string;
+}
