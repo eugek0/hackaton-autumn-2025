@@ -3,7 +3,6 @@ import { useForm } from "antd/es/form/Form";
 import type { RegistrationFormI } from "./types";
 import { useRegisterMutation } from "../api";
 import { useNavigate } from "react-router-dom";
-import { VERIFY_EMAIL_ROUTE } from "@/utils/routes";
 
 const RegistrationContainer = () => {
   const [form] = useForm<RegistrationFormI>();

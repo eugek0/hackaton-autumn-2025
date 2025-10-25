@@ -1,5 +1,15 @@
 import { createApi } from "@reduxjs/toolkit/query/react";
-import type { GetProfileResponse, LoginPayload, LoginResponse, RegisterPayload, RegisterResponse, VerifyEmailPayload } from "./types";
+import type {
+  GetProfileResponse,
+  LoginPayload,
+  LoginResponse,
+  RegisterPayload,
+  RegisterResponse,
+  ResetPasswordPayload,
+  SendRequestResetPasswordPayload,
+  SendRequestResetPasswordResponse,
+  VerifyEmailPayload,
+} from "./types";
 import { fetchMainBaseQuery } from "@/core/store/utils/fetchMainBaseQuery";
 
 export const authApi = createApi({
@@ -29,12 +39,36 @@ export const authApi = createApi({
     }),
     verifyEmail: builder.mutation<void, VerifyEmailPayload>({
       query: (body) => ({
-        url: '/verify-email',
+        url: "/verify-email",
+        method: "POST",
+        body,
+      }),
+    }),
+    sendRequestResetPassword: builder.mutation<
+      SendRequestResetPasswordResponse,
+      SendRequestResetPasswordPayload
+    >({
+      query: (body) => ({
+        url: "/request-reset-password",
+        method: "POST",
+        body,
+      }),
+    }),
+    resetPassword: builder.mutation<void, ResetPasswordPayload>({
+      query: (body) => ({
+        url: '/reset-password',
         method: 'POST',
-        body
+        body,
       })
     })
   }),
 });
 
-export const { useLoginMutation, useRegisterMutation, useLazyGetProfileQuery, useVerifyEmailMutation } = authApi;
+export const {
+  useLoginMutation,
+  useRegisterMutation,
+  useLazyGetProfileQuery,
+  useVerifyEmailMutation,
+  useSendRequestResetPasswordMutation,
+  useResetPasswordMutation,
+} = authApi;
