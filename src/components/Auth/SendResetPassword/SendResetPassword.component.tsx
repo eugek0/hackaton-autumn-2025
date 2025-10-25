@@ -12,13 +12,7 @@ import Layout from "@/components/Layout/Layout";
 const SendResetPasswordComponent: FC<ResetPasswordProps> = ({ form }) => {
   return (
     <Layout>
-      <Flex
-        className={styles["container"]}
-        vertical
-        align="center"
-        justify="center"
-        style={{ height: "100%" }}
-      >
+      <Flex className={styles['container']} align="center" justify="center" style={{ height: "100%" }}>
         <AuthLeftPanel />
         <Form className={styles.form} form={form}>
           <Typography.Title style={{ textAlign: "center" }} level={3}>
