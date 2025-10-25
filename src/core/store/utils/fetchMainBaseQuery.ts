@@ -6,11 +6,20 @@ import {
 } from "@reduxjs/toolkit/query/react";
 import { AUTH_BASE_URL } from "@/core/constants";
 import { isNotification } from "@/core/typeguards";
+import type { RefreshResponse } from "@/containers/Auth/types";
 import type { BackendService } from "@/core/types/api.types";
 import { BACKEND_SERVICES_DICT } from "@/core/constants/backend.constants";
 
 const baseQuery = fetchBaseQuery({
-  credentials: "include",
+  prepareHeaders: (headers) => {
+    const access = localStorage.getItem("accessToken");
+
+    if (access) {
+      headers.set("authorization", `Bearer ${access}`);
+    }
+
+    return headers;
+  },
 });
 
 export const fetchMainBaseQuery =
@@ -34,6 +43,9 @@ export const fetchMainBaseQuery =
     if (result.error && result.error.status === 401) {
       const refreshResponse = await baseQuery(`${AUTH_BASE_URL}/auth/refresh`, api, extraOptions);
       if (!refreshResponse.error) {
+        const data = refreshResponse.data as RefreshResponse;
+        localStorage.setItem("refreshToken", data.refresh_token);
+        localStorage.setItem("accessToken", data.access_token);
         result = await baseQuery(updatedArgs, api, extraOptions);
       }
     }

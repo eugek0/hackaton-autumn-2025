@@ -6,7 +6,7 @@ import { useNavigate } from "react-router-dom";
 
 const RegistrationContainer = () => {
   const [form] = useForm<RegistrationFormI>();
-  const [register] = useRegisterMutation();
+  const [register, {isLoading}] = useRegisterMutation();
 
   const navigate = useNavigate();
 
@@ -18,7 +18,7 @@ const RegistrationContainer = () => {
     navigate(`/auth/verify-email/${activated_link}`);
   };
 
-  return <RegistrationComponent form={form} handleRegistration={handleRegistration}/>;
+  return <RegistrationComponent form={form} handleRegistration={handleRegistration} isLoading={isLoading} />;
 };
 
 export default RegistrationContainer;
