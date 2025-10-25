@@ -14,7 +14,7 @@ import { fetchMainBaseQuery } from "@/core/store/utils/fetchMainBaseQuery";
 
 export const authApi = createApi({
   reducerPath: "auth",
-  baseQuery: fetchMainBaseQuery("/auth"),
+  baseQuery: fetchMainBaseQuery("/auth", "auth"),
   endpoints: (builder) => ({
     register: builder.mutation<RegisterResponse, RegisterPayload>({
       query: (body) => ({
@@ -56,11 +56,11 @@ export const authApi = createApi({
     }),
     resetPassword: builder.mutation<void, ResetPasswordPayload>({
       query: (body) => ({
-        url: '/reset-password',
-        method: 'POST',
+        url: "/reset-password",
+        method: "POST",
         body,
-      })
-    })
+      }),
+    }),
   }),
 });
 

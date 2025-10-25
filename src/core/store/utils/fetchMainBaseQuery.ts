@@ -6,20 +6,27 @@ import {
 } from "@reduxjs/toolkit/query/react";
 import { AUTH_BASE_URL } from "@/core/constants";
 import { isNotification } from "@/core/typeguards";
+import type { BackendService } from "@/core/types/api.types";
+import { BACKEND_SERVICES_DICT } from "@/core/constants/backend.constants";
 
 const baseQuery = fetchBaseQuery({
   credentials: "include",
 });
 
 export const fetchMainBaseQuery =
-  (basePath: string): BaseQueryFn<string | FetchArgs, unknown, FetchBaseQueryError> =>
+  (
+    basePath: string,
+    service: BackendService
+  ): BaseQueryFn<string | FetchArgs, unknown, FetchBaseQueryError> =>
   async (args, api, extraOptions) => {
+    const base = BACKEND_SERVICES_DICT[service];
+
     const updatedArgs: string | FetchArgs =
       typeof args === "string"
-        ? `${AUTH_BASE_URL}${basePath}${args.startsWith("/") ? args : `/${args}`}`
+        ? `${base}${basePath}${args.startsWith("/") ? args : `/${args}`}`
         : {
             ...args,
-            url: `${AUTH_BASE_URL}${basePath}${args.url.startsWith("/") ? args.url : `/${args.url}`}`,
+            url: `${base}${basePath}${args.url.startsWith("/") ? args.url : `/${args.url}`}`,
           };
 
     let result = await baseQuery(updatedArgs, api, extraOptions);
