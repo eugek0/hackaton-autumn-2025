@@ -1,18 +1,28 @@
 import type { FC } from "react";
-import { List } from "antd";
+import { Button, Flex, List } from "antd";
 import type { ProjectsListProps } from "./types";
-import { ProjectCard } from "../ProjectCard";
+import { ProjectCardContainer } from "@/containers/Projects/ProjectCard";
+import { PlusOutlined } from "@ant-design/icons";
 
-export const ProjectList: FC<ProjectsListProps> = ({ projects, ...props }) => {
+export const ProjectList: FC<ProjectsListProps> = ({
+  onAddClick,
+  projects,
+  ...props
+}) => {
   return (
-    <List
-      dataSource={projects}
-      renderItem={(project) => (
-        <List.Item>
-          <ProjectCard {...project} />
-        </List.Item>
-      )}
-      {...props}
-    />
+    <Flex>
+      <Button onClick={onAddClick} icon={<PlusOutlined />} type="primary">
+        Добавить
+      </Button>
+      <List
+        dataSource={projects}
+        renderItem={(project) => (
+          <List.Item>
+            <ProjectCardContainer project={project} />
+          </List.Item>
+        )}
+        {...props}
+      />
+    </Flex>
   );
 };

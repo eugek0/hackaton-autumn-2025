@@ -12,7 +12,7 @@ const ResetPasswordContainer = () => {
   const navigate = useNavigate();
   const [notification, context] = useNotification();
 
-  const [resetPassword] = useResetPasswordMutation();
+  const [resetPassword, {isLoading}] = useResetPasswordMutation();
 
   const handleResetPassword = async () => {
     await form.validateFields();
@@ -32,7 +32,7 @@ const ResetPasswordContainer = () => {
   return (
     <>
       {context}
-      <ResetPasswordComponent form={form} handleResetPassword={handleResetPassword} />
+      <ResetPasswordComponent form={form} handleResetPassword={handleResetPassword} isLoading={isLoading} />
     </>
   );
 };

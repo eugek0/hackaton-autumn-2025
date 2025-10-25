@@ -1,0 +1,127 @@
+// src/components/Sidebar/sidebar.module.scss
+.sidebarWrapper {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  
+}
+
+.sidebar {
+  height: 100%;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  
+  
+  // Скрываем стандартный триггер Ant Design
+  :global(.ant-layout-sider-trigger) {
+    display: none !important;
+  }
+}
+
+.sidebarContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #1890ff;
+}
+
+.collapseButtonContainer {
+  padding: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0; // Чтобы не сжимался
+  margin-top: 400px;
+}
+
+.collapseButton {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  border-radius: 6px !important;
+  background: #fafafa !important;
+  border: 1px solid #f0f0f0 !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 !important;
+  
+  &:hover {
+    background: #e6f7ff !important;
+    border-color: #1890ff !important;
+  }
+  
+  :global(.anticon) {
+    font-size: 16px;
+    color: #000;
+  }
+}
+
+.userInfo {
+  padding: 16px;
+  border-bottom: 1px solid #f0f0f0;
+  text-align: center;
+  flex-shrink: 0; // Чтобы не сжимался
+}
+
+.userAvatar {
+  background: #1890ff;
+}
+
+.userDetails {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.userName {
+  display: block;
+  font-size: 14px;
+  line-height: 1.4;
+  margin-bottom: 4px;
+}
+
+.userEmail {
+  font-size: 12px;
+  line-height: 1.4;
+  display: flex;
+  align-items: center;
+  width: 190px;
+}
+
+.menu {
+  border-right: none;
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  
+  :global(.ant-menu-item) {
+    margin: 4px 8px;
+    border-radius: 6px;
+    height: 40px;
+    line-height: 40px;
+  }
+  
+  :global(.ant-menu-item-selected) {
+    background-color: #e6f7ff;
+  }
+}
+
+// Адаптивность
+@media (max-width: 768px) {
+  .collapseButtonContainer {
+    padding: 12px;
+  }
+  
+  .collapseButton {
+    width: 36px;
+    height: 36px;
+    
+    :global(.anticon) {
+      font-size: 14px;
+    }
+  }
+}

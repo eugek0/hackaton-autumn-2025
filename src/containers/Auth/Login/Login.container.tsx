@@ -6,7 +6,7 @@ import { useNavigate } from "react-router-dom";
 
 const LoginContainer = () => {
   const [form] = useForm<LoginFormI>();
-  const [login] = useLoginMutation();
+  const [login, {isLoading}] = useLoginMutation();
 
   const navigate = useNavigate();
 
@@ -18,7 +18,7 @@ const LoginContainer = () => {
     navigate(`/auth/verify-email/${activated_link}`);
   };
 
-  return <LoginComponent form={form} handleLogin={handleLogin}/>;
+  return <LoginComponent form={form} handleLogin={handleLogin} isLoading={isLoading}/>;
 };
 
 export default LoginContainer;

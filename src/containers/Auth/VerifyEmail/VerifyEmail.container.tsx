@@ -8,7 +8,7 @@ const VerifyEmailContainer = () => {
   const [form] = useForm<VerifyEmailFormI>();
   const params = useParams();
 
-  const [verifyEmail] = useVerifyEmailMutation();
+  const [verifyEmail, {isLoading}] = useVerifyEmailMutation();
   const [getProfile] = useLazyGetProfileQuery()
 
   const handleVerifyEmail = async () => {
@@ -21,7 +21,7 @@ const VerifyEmailContainer = () => {
     }
   };
 
-  return <VerifyEmailComponent form={form} handleVerifyEmail={handleVerifyEmail} />;
+  return <VerifyEmailComponent form={form} handleVerifyEmail={handleVerifyEmail} isLoading={isLoading} />;
 };
 
 export default VerifyEmailContainer;

@@ -3,7 +3,8 @@ import type { AuthState } from "./types";
 import { authApi } from "./api";
 
 export const initialState: AuthState = {
-  profile: null,
+  profile: {name: "AA", lastname: "ssd", email: "fhgbjn", id: 1},
+  // profile: null,
   isProfileFetching: false,
 };
 
@@ -25,7 +26,6 @@ export const authSlice = createSlice({
       state.isProfileFetching = false;
     });
     builder.addMatcher(authApi.endpoints.verifyEmail.matchFulfilled, (_, action) => {
-      console.log(action);
       localStorage.setItem("refreshToken", action.payload.refresh_token);
       localStorage.setItem("accessToken", action.payload.access_token);
     });
