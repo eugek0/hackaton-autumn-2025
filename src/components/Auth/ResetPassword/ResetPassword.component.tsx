@@ -4,23 +4,34 @@ import { FloatingLabelInput } from "@/components/UI/FloatLabelInput";
 import type { FC } from "react";
 import type { ResetPasswordProps } from "./types";
 import type { ResetPasswordFormI } from "@/containers/Auth/ResetPassword/types";
+import AuthLeftPanel from "../AuthLeftPanel";
+import Layout from "@/components/Layout/Layout";
 
 const ResetPasswordComponent: FC<ResetPasswordProps> = ({ form }) => {
   return (
-    <Flex vertical align="center" justify="center" style={{ height: "100%" }}>
-      <Form className={styles.form} form={form}>
-        <Typography.Title style={{ textAlign: "center" }} level={3}>
+    <Layout>
+      <Flex
+        className={styles["container"]}
+        vertical
+        align="center"
+        justify="center"
+        style={{ height: "100%" }}
+      >
+        <AuthLeftPanel />
+        <Form className={styles.form} form={form}>
+          <Typography.Title style={{ textAlign: "center" }} level={3}>
             Смена пароля
-        </Typography.Title>
-        <Form.Item<ResetPasswordFormI> name="password">
-          <FloatingLabelInput label="Пароль" />
-        </Form.Item>
-        <Form.Item<ResetPasswordFormI> name="confirmPassword">
-          <FloatingLabelInput label="Подтверждение пароля" />
-        </Form.Item>
-        <Button type="primary">Сменить</Button>
-      </Form>
-    </Flex>
+          </Typography.Title>
+          <Form.Item<ResetPasswordFormI> name="password">
+            <FloatingLabelInput label="Пароль" />
+          </Form.Item>
+          <Form.Item<ResetPasswordFormI> name="confirmPassword">
+            <FloatingLabelInput label="Подтверждение пароля" />
+          </Form.Item>
+          <Button type="primary">Сменить</Button>
+        </Form>
+      </Flex>
+    </Layout>
   );
 };
 
