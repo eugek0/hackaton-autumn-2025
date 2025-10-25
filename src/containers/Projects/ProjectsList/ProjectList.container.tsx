@@ -1,4 +1,4 @@
-import { useEffect, useState, type FC } from "react";
+import { useState, type FC } from "react";
 import { ProjectList } from "@/components/Projects/ProjectsList";
 import { useGetProjectsQuery } from "../api";
 import type { ModalState } from "@/core/types";
@@ -13,12 +13,6 @@ export const ProjectsListContainer: FC = () => {
 
   const accepted_for_forecast = useWatch("accepted_for_forecast", form);
   const industry_solution = useWatch("industry_solution", form);
-
-  const values = useWatch([], form);
-
-  useEffect(() => {
-    console.log(values);
-  }, [values]);
 
   const { data: projects, isFetching: isProjectsFetching } = useGetProjectsQuery({
     idp: undefined,

@@ -5,6 +5,7 @@ export type Month =
   | "april"
   | "may"
   | "june"
+  | "jule"
   | "august"
   | "september"
   | "october"

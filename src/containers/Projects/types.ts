@@ -20,8 +20,8 @@ export interface Project {
   accepted_for_evaluation: Nullable<string>; // Если accepted_for_forecast = true
   industry_manager_id: Nullable<string>; // Если industry_solution = true
   project_number: Nullable<string>; // Если industry_solution = true
-  project_finances_cost: ProjectFInancesYears;
-  project_finances_revenue: ProjectFInancesYears;
+  project_finances_cost: ProjectFinancesYears;
+  project_finances_revenue: ProjectFinancesYears;
   current_status: Nullable<string>;
   done_in_period: Nullable<string>;
   plans_next_period: Nullable<string>;
@@ -33,13 +33,15 @@ export interface Project {
   [key: string]: unknown;
 }
 
-export type ProjectFInancesYears = Record<string, ProjectFinancesMonths>;
+export type ProjectFinancesYears = Record<string, ProjectFinancesMonths>;
 
 export type ProjectFinancesMonths = Record<Month, ProjectFinances>;
 
 export interface ProjectFinances {
-  sum: number;
-  status: string;
+  sum: Nullable<number>;
+  status: Nullable<string>;
+  consumption_type: Nullable<string>;
+  consumption_status: Nullable<string>;
 }
 
 export interface GetProjectsPayload {
