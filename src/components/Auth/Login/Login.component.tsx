@@ -6,23 +6,31 @@ import { REGISTRATION_ROUTE, SEND_REQUEST_TO_CHANGE_PASSWORD_ROUTE } from "@/uti
 import type { LoginComponentProps } from "./types";
 import type { LoginFormI } from "@/containers/Auth/Login/types";
 import { FloatingLabelInput } from "../../UI/FloatLabelInput";
+import AuthLeftPanel from "../AuthLeftPanel";
 
 const LoginComponent: FC<LoginComponentProps> = ({ form, handleLogin }) => {
   return (
-    <Flex align="center" justify="center" style={{ height: "100vh" }}>
+    <Flex className={styles["container"]} align="center" justify="space-around">
+      <AuthLeftPanel />
       <Form className={styles["form"]} form={form}>
-        <Flex vertical>
-          <Typography.Title style={{ textAlign: "center" }} level={3}>
+        <Flex vertical gap={20}>
+          <Typography.Title level={3} style={{ textAlign: "center", margin: 0 }}>
             Вход
           </Typography.Title>
+
           <Form.Item<LoginFormI> name="email">
             <FloatingLabelInput label="Почта" />
           </Form.Item>
+
           <Form.Item<LoginFormI> name="password">
             <FloatingLabelInput type="password" label="Пароль" />
           </Form.Item>
-          <Button onClick={handleLogin} type="primary">Войти</Button>
-          <Flex vertical align="center">
+
+          <Button onClick={handleLogin} type="primary" size="large">
+            Войти
+          </Button>
+
+          <Flex vertical align="center" gap={8}>
             <Link to={REGISTRATION_ROUTE} className={styles["link"]}>
               Нет аккаунта? Зарегистрируйтесь
             </Link>

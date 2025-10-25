@@ -6,9 +6,13 @@ import styles from "./styles.module.scss";
 import { Link } from "react-router-dom";
 import { LOGIN_ROUTE } from "@/utils/routes";
 import type { RegistrationComponentProps } from "./types";
+import AuthLeftPanel from "../AuthLeftPanel";
 
 const RegistrationComponent: FC<RegistrationComponentProps> = ({ form, handleRegistration }) => {
   return (
+    <Flex className={styles["container"]} align="center" justify="space-around">
+      <AuthLeftPanel />
+    
     <Flex align="center" justify="center" style={{ height: "100vh" }}>
       <Form className={styles["form"]} form={form}>
         <Flex vertical>
@@ -36,6 +40,7 @@ const RegistrationComponent: FC<RegistrationComponentProps> = ({ form, handleReg
         </Flex>
       </Form>
     </Flex>
+  </Flex>
   );
 };
 

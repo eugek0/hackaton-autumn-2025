@@ -6,9 +6,12 @@ import type { SendResetPasswordFormI } from "@/containers/Auth/SendResetPassword
 import styles from "./styles.module.scss";
 import { Link } from "react-router-dom";
 import { LOGIN_ROUTE } from "@/utils/routes";
+import AuthLeftPanel from "../AuthLeftPanel";
 
 const SendResetPasswordComponent: FC<ResetPasswordProps> = ({ form }) => {
   return (
+    <Flex className={styles["container"]} align="center" justify="space-around">
+      <AuthLeftPanel />
     <Flex vertical align="center" justify="center" style={{ height: "100vh" }}>
       <Form className={styles.form} form={form}>
         <Typography.Title style={{ textAlign: "center" }} level={3}>
@@ -25,6 +28,7 @@ const SendResetPasswordComponent: FC<ResetPasswordProps> = ({ form }) => {
         </Flex>
       </Form>
     </Flex>
+  </Flex>
   );
 };
 

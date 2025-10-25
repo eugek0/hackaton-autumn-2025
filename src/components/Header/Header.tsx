@@ -1,7 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import logo from '/img/rostelecom-logo-rus.svg';
-import avatar from '/img/avatar-svgrepo-com.svg';
 import styles from '../Header/styles.module.scss';
 
 const Header: React.FC = () => {

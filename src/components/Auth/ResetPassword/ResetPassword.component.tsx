@@ -4,9 +4,12 @@ import { FloatingLabelInput } from "@/components/UI/FloatLabelInput";
 import type { FC } from "react";
 import type { ResetPasswordProps } from "./types";
 import type { ResetPasswordFormI } from "@/containers/Auth/ResetPassword/types";
+import AuthLeftPanel from "../AuthLeftPanel";
 
 const ResetPasswordComponent: FC<ResetPasswordProps> = ({ form }) => {
   return (
+    <Flex className={styles["container"]} align="center" justify="space-around">
+      <AuthLeftPanel />
     <Flex vertical align="center" justify="center" style={{ height: "100vh" }}>
       <Form className={styles.form} form={form}>
         <Typography.Title style={{ textAlign: "center" }} level={3}>
@@ -21,6 +24,7 @@ const ResetPasswordComponent: FC<ResetPasswordProps> = ({ form }) => {
         <Button type="primary">Сменить</Button>
       </Form>
     </Flex>
+  </Flex>
   );
 };
 
