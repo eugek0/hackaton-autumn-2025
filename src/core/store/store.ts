@@ -1,8 +1,10 @@
 import { configureStore } from "@reduxjs/toolkit";
 import { reducer } from "./reducers";
 import { authApi } from "@/containers/Auth/api";
+import { projectsApi } from "@/containers/Projects/api";
 
 export const store = configureStore({
   reducer,
-  middleware: (getDefaultMiddleware) => getDefaultMiddleware().concat(authApi.middleware),
+  middleware: (getDefaultMiddleware) =>
+    getDefaultMiddleware().concat([authApi.middleware, projectsApi.middleware]),
 });
