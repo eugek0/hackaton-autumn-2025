@@ -1,3 +1,4 @@
+import { directoryApi } from "@/components/Directories/Modals/DirectoryModal/api";
 import { servicesCategoryApi } from "@/components/Directories/Modals/ServiceCategoryModal/api";
 import { authApi } from "@/containers/Auth/api";
 import { authSlice } from "@/containers/Auth/slice";
@@ -9,4 +10,5 @@ export const reducer = combineReducers({
   [authApi.reducerPath]: authApi.reducer,
   [projectsApi.reducerPath]: projectsApi.reducer,
   [servicesCategoryApi.reducerPath]: servicesCategoryApi.reducer,
+  [directoryApi.reducerPath]: directoryApi.reducer,
 });

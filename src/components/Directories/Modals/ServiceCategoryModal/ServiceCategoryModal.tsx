@@ -8,14 +8,13 @@ import { useCreateServiceCategoryMutation, useGetAllServiceCategoryQuery } from 
 const ServiceCategoryModal: FC<ModalProps> = ({ open, onClose }) => {
   const [form] = useForm<ServicesCategoryForm>();
   const { data: servicesCategory } = useGetAllServiceCategoryQuery();
-  const [createServiceCategory] = useCreateServiceCategoryMutation()
+  const [createServiceCategory] = useCreateServiceCategoryMutation();
 
-    const handleCreateServiceCategory = async () => {
-        await form.validateFields()
-        const values = form.getFieldsValue()
-
-        createServiceCategory(values.name)
-    }
+  const handleCreateServiceCategory = async () => {
+    await form.validateFields();
+    const values = form.getFieldsValue();
+    createServiceCategory(values.name);
+  };
 
   return (
     <Modal
@@ -26,7 +25,11 @@ const ServiceCategoryModal: FC<ModalProps> = ({ open, onClose }) => {
       onCancel={onClose}
     >
       <Form form={form}>
-        <Form.Item<ServicesCategoryForm> rules={[{required: true, message: 'Это обязательное поле'}]} label="Название" name="name">
+        <Form.Item<ServicesCategoryForm>
+          rules={[{ required: true, message: "Это обязательное поле" }]}
+          label="Название"
+          name="name"
+        >
           <Input />
         </Form.Item>
         <Button type="primary">Добавить</Button>

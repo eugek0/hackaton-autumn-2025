@@ -1,28 +1,43 @@
 import { fetchMainBaseQuery } from "@/core/store/utils/fetchMainBaseQuery";
 import { createApi } from "@reduxjs/toolkit/query/react";
-import type { GetAllServiceCategoryResponse } from "./types";
-
+import type { GetAllPaymentResponse, GetAllServiceCategoryResponse } from "./types";
 
 export const servicesCategoryApi = createApi({
-    reducerPath: 'servicesCategoryApi',
-    baseQuery: fetchMainBaseQuery('/service-category', 'directories'),
-    endpoints: (builder) => ({
-        getAllServiceCategory: builder.query<GetAllServiceCategoryResponse[], void>({
-            query: () => ({
-                url: '',
-            })
-        }),
-        createServiceCategory: builder.mutation<void, any>({
-            query: (body) => ({
-                url: '',
-                method: 'POST',
-                body,
-            })
-        }),
-    })
-})
+  reducerPath: "servicesCategoryApi",
+  baseQuery: fetchMainBaseQuery("", "directories"),
+  endpoints: (builder) => ({
+    getAllServiceCategory: builder.query<GetAllServiceCategoryResponse[], void>({
+      query: () => ({
+        url: "/service-category",
+      }),
+    }),
+    createServiceCategory: builder.mutation<void, unknown>({
+      query: (body) => ({
+        url: "/service-category",
+        method: "POST",
+        body,
+      }),
+    }),
+
+    getPayment: builder.query<GetAllPaymentResponse[], void>({
+      query: () => ({
+        url: "/payments",
+      }),
+    }),
+    createPayment: builder.mutation({
+      query: (body) => ({
+        url: "/payments",
+        method: "POST",
+        body,
+      }),
+    }),
+  }),
+});
 
 export const {
-    useGetAllServiceCategoryQuery,
-    useCreateServiceCategoryMutation,
-} = servicesCategoryApi
+  useGetAllServiceCategoryQuery,
+  useCreateServiceCategoryMutation,
+  useGetPaymentQuery,
+  useCreatePaymentMutation,
+} = servicesCategoryApi;
+
