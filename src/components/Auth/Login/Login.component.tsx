@@ -32,7 +32,7 @@ const LoginComponent: FC<LoginComponentProps> = ({ form, handleLogin }) => {
               Войти
             </Button>
 
-            <Flex vertical align="center" gap={8}>
+            <Flex vertical align="center" gap={8} className={styles["text-link"]}>
               <Link to={REGISTRATION_ROUTE} className={styles["link"]}>
                 Нет аккаунта? Зарегистрируйтесь
               </Link>

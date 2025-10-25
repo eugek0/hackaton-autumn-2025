@@ -6,6 +6,8 @@ import type VerifyEmailFormI from "@/containers/Auth/VerifyEmail/types";
 import AuthLeftPanel from "../AuthLeftPanel";
 import Layout from "@/components/Layout/Layout";
 
+//http://localhost:3000/auth/verify-email/77
+
 const VerifyEmailComponent: FC<VerifyEmailComponentProps> = ({ form, handleVerifyEmail }) => {
   return (
     <Layout>
