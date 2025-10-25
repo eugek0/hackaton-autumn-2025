@@ -7,11 +7,18 @@ import { Link } from "react-router-dom";
 import { LOGIN_ROUTE } from "@/utils/routes";
 import type { RegistrationComponentProps } from "./types";
 import Layout from "@/components/Layout/Layout";
+import AuthLeftPanel from "../AuthLeftPanel";
 
 const RegistrationComponent: FC<RegistrationComponentProps> = ({ form, handleRegistration }) => {
   return (
     <Layout>
-      <Flex align="center" justify="center" style={{ height: "100%" }}>
+      <Flex
+        className={styles["container"]}
+        align="center"
+        justify="center"
+        style={{ height: "100%" }}
+      >
+        <AuthLeftPanel />
         <Form className={styles["form"]} form={form}>
           <Flex vertical>
             <Typography.Title style={{ textAlign: "center" }} level={3}>
