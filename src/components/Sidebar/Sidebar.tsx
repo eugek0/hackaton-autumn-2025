@@ -35,19 +35,31 @@ export const Sidebar: React.FC<SidebarProps> = ({ collapsed, onCollapse }) => {
     {
       key: '1',
       icon: <DashboardOutlined />,
-      label: 'Дашборд',
+      label: (
+        <span className={styles.menuItemText}>
+          Дашборд
+        </span>
+      ),
       path: '/dashboard',
     },
     {
       key: '2',
       icon: <TeamOutlined />,
-      label: 'Аналитика',
+      label: (
+        <span className={styles.menuItemText}>
+          Аналитика
+        </span>
+      ),
       path: '/analytics',
-    },
+    },  
     {
       key: '3',
       icon: <UserOutlined />,
-      label: 'Профиль',
+      label: (
+        <span className={styles.menuItemText}>
+          Профиль
+        </span>
+      ),
       path: '/profile',
     },
   ];
@@ -125,14 +137,15 @@ export const Sidebar: React.FC<SidebarProps> = ({ collapsed, onCollapse }) => {
               ) : item.label,
             }))}
           />
-        </div>
-        <div className={styles.collapseButtonContainer}>
-          <Button 
-            type="text"
-            icon={collapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}
-            onClick={toggleSidebar}
-            className={styles.collapseButton}
-          />
+          {/* КНОПКА ПЕРЕМЕЩЕНА ВНУТРЬ sidebarTop */}
+          <div className={styles.collapseButtonContainer}>
+            <Button 
+              type="text"
+              icon={collapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}
+              onClick={toggleSidebar}
+              className={styles.collapseButton}
+            />
+          </div>
         </div>
       </Sider>
     </div>
