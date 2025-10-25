@@ -48,7 +48,12 @@ export interface ResetPasswordPayload {
   new_password: string;
 }
 
-export interface VerifyEmailResponse {
+export interface Tokens {
   access_token: string;
   refresh_token: string;
 }
+
+export type VerifyEmailResponse = Tokens;
+
+export type RefreshResponse = Tokens;
+

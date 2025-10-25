@@ -6,6 +6,7 @@ import {
 } from "@reduxjs/toolkit/query/react";
 import { AUTH_BASE_URL } from "@/core/constants";
 import { isNotification } from "@/core/typeguards";
+import type { RefreshResponse } from "@/containers/Auth/types";
 
 const baseQuery = fetchBaseQuery({
   prepareHeaders: (headers) => {
@@ -37,6 +38,9 @@ export const fetchMainBaseQuery =
     if (result.error && result.error.status === 401) {
       const refreshResponse = await baseQuery(`${AUTH_BASE_URL}/auth/refresh`, api, extraOptions);
       if (!refreshResponse.error) {
+        const data = refreshResponse.data as RefreshResponse;
+        localStorage.setItem("refreshToken", data.refresh_token);
+        localStorage.setItem("accessToken", data.access_token);
         result = await baseQuery(updatedArgs, api, extraOptions);
       }
     }
