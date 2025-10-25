@@ -28,7 +28,7 @@ export const ProjectModal: FC<ProjectModalProps> = ({ form, hidden, ...props }) 
                     <Form.Item<ProjectModalFields> name="stage_id" label="Стадия">
                       <Select />
                     </Form.Item>
-                    <Form.Item<ProjectModalFields> name="manager_id" label="Менеджер">
+                    <Form.Item<ProjectModalFields> name="manager" label="Менеджер">
                       <Select />
                     </Form.Item>
                     <Form.Item<ProjectModalFields> name="service_id" label="Сервис">
@@ -86,9 +86,9 @@ export const ProjectModal: FC<ProjectModalProps> = ({ form, hidden, ...props }) 
                         <Input />
                       </Form.Item>
                     )}
-                    {!hidden.industry_manager_id && (
+                    {!hidden.industry_manager && (
                       <Form.Item<ProjectModalFields>
-                        name="industry_manager_id"
+                        name="industry_manager"
                         label="Отраслевой менеджер"
                       >
                         <Input />

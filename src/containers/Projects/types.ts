@@ -8,7 +8,7 @@ export interface Project {
   description: Nullable<string>;
   segment_id: string;
   stage_id: Nullable<string>;
-  manager_id: Nullable<string>;
+  manager: Nullable<string>;
   service_id: Nullable<string>;
   payment_type_id: Nullable<string>;
   implementation_probability: Nullable<number>;
@@ -18,7 +18,7 @@ export interface Project {
   implemented_through_dzo: boolean;
   requires_management_control: boolean;
   accepted_for_evaluation: Nullable<string>; // Если accepted_for_forecast = true
-  industry_manager_id: Nullable<string>; // Если industry_solution = true
+  industry_manager: Nullable<string>; // Если industry_solution = true
   project_number: Nullable<string>; // Если industry_solution = true
   project_finances_cost: ProjectFinancesYears;
   project_finances_revenue: ProjectFinancesYears;

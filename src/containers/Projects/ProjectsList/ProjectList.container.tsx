@@ -37,7 +37,7 @@ export const ProjectsListContainer: FC = () => {
         hidden={{
           accepted_for_evaluation: !accepted_for_forecast,
           project_number: !industry_solution,
-          industry_manager_id: !industry_solution,
+          industry_manager: !industry_solution,
         }}
         open={modal.opened}
         form={form}
