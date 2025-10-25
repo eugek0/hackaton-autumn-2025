@@ -39,3 +39,36 @@ $online-green: #52C41A;
     width: auto;
   }
 }
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 1rem;
+  }
+
+  .header-container {
+    padding: 0.5rem 0;
+    min-height: 56px;
+  }
+
+  .logo {
+    .logo-img {
+      height: 28px;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 0 0.75rem;
+  }
+
+  .header-container {
+    padding: 0.5rem 0;
+  }
+
+  .logo {
+    .logo-img {
+      height: 24px;
+    }
+  }
+}
