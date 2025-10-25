@@ -4,12 +4,21 @@ import { useGetProjectsQuery } from "../api";
 import type { ModalState } from "@/core/types";
 import { MODAL_STATE } from "@/core/constants";
 import { ProjectModal } from "@/components/Projects/ProjectModal";
-import { useForm } from "antd/es/form/Form";
+import { useForm, useWatch } from "antd/es/form/Form";
 
 export const ProjectsListContainer: FC = () => {
   const [modal, setModal] = useState<ModalState>(MODAL_STATE);
 
   const [form] = useForm();
+
+  const accepted_for_forecast = useWatch("accepted_for_forecast", form);
+  const industry_solution = useWatch("industry_solution", form);
+
+  const values = useWatch([], form);
+
+  useEffect(() => {
+    console.log(values);
+  }, [values]);
 
   const { data: projects, isFetching: isProjectsFetching } = useGetProjectsQuery({
     idp: undefined,
@@ -27,13 +36,18 @@ export const ProjectsListContainer: FC = () => {
     });
   };
 
-  useEffect(() => {
-    console.log(modal);
-  }, [modal]);
-
   return (
     <>
-      <ProjectModal onCancel={handleCloseModal} open={modal.opened} form={form} />
+      <ProjectModal
+        onCancel={handleCloseModal}
+        hidden={{
+          accepted_for_evaluation: !accepted_for_forecast,
+          project_number: !industry_solution,
+          industry_manager_id: !industry_solution,
+        }}
+        open={modal.opened}
+        form={form}
+      />
       <ProjectList
         onAddClick={handleClickAdd}
         projects={projects?.result ?? []}

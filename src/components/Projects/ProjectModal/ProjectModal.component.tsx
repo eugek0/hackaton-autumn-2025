@@ -2,7 +2,7 @@ import type { FC } from "react";
 import { Checkbox, DatePicker, Flex, Form, Input, InputNumber, Modal, Select } from "antd";
 import type { ProjectModalFields, ProjectModalProps } from "./types";
 
-export const ProjectModal: FC<ProjectModalProps> = ({ form, ...props }) => {
+export const ProjectModal: FC<ProjectModalProps> = ({ form, hidden, ...props }) => {
   return (
     <Modal width={1200} {...props}>
       <Form form={form}>
@@ -70,18 +70,24 @@ export const ProjectModal: FC<ProjectModalProps> = ({ form, ...props }) => {
               <Checkbox />
             </Form.Item>
             {/** TODO: Если accepted_for_forecast */}
-            <Form.Item<ProjectModalFields>
-              name="accepted_for_evaluation"
-              label="Принимаемый к оценке"
-            >
-              <Input />
-            </Form.Item>
-            <Form.Item<ProjectModalFields> name="industry_manager_id" label="Отраслевой менеджер">
-              <Input />
-            </Form.Item>
-            <Form.Item<ProjectModalFields> name="project_number" label="Номер проекта">
-              <Input />
-            </Form.Item>
+            {!hidden.accepted_for_evaluation && (
+              <Form.Item<ProjectModalFields>
+                name="accepted_for_evaluation"
+                label="Принимаемый к оценке"
+              >
+                <Input />
+              </Form.Item>
+            )}
+            {!hidden.industry_manager_id && (
+              <Form.Item<ProjectModalFields> name="industry_manager_id" label="Отраслевой менеджер">
+                <Input />
+              </Form.Item>
+            )}
+            {!hidden.project_number && (
+              <Form.Item<ProjectModalFields> name="project_number" label="Номер проекта">
+                <Input />
+              </Form.Item>
+            )}
             <Form.Item<ProjectModalFields> name="current_status" label="Текущий статус по проекту">
               <Input />
             </Form.Item>
