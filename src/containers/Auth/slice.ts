@@ -3,6 +3,7 @@ import type { AuthState } from "./types";
 import { authApi } from "./api";
 
 export const initialState: AuthState = {
+  //profile: {name: "AA", lastname: "ssd", email: "fhgbjn"},
   profile: null,
   isProfileFetching: false,
 };
