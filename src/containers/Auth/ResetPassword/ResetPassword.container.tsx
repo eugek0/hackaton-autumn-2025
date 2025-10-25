@@ -2,15 +2,15 @@ import ResetPasswordComponent from "@/components/Auth/ResetPassword/ResetPasswor
 import { useForm } from "antd/es/form/Form";
 import type { ResetPasswordFormI } from "./types";
 import { useNavigate, useParams } from "react-router-dom";
-import useModal from "antd/es/modal/useModal";
 import { useResetPasswordMutation } from "../api";
+import useNotification from "antd/es/notification/useNotification";
 
 const ResetPasswordContainer = () => {
   const [form] = useForm<ResetPasswordFormI>();
   const params = useParams();
 
   const navigate = useNavigate();
-  const [modal] = useModal();
+  const [notification, context] = useNotification();
 
   const [resetPassword] = useResetPasswordMutation();
 
@@ -19,17 +19,22 @@ const ResetPasswordContainer = () => {
     const values = form.getFieldsValue();
 
     if (values.confirmPassword !== values.password) {
-      await modal.error({ title: "Ошибка!", content: "Пароли не совпадают" });
+      notification.error({ message: "Ошибка!", description: "Пароли не совпадают" });
       return;
     }
 
-    if (params.activationLink) {
-      await resetPassword({ password: values.password, activation_link: params.activationLink });
+    if (params.token) {
+      await resetPassword({ password: values.password, activation_link: params.token });
       navigate("/auth/login");
     }
   };
 
-  return <ResetPasswordComponent form={form} handleResetPassword={handleResetPassword} />;
+  return (
+    <>
+      {context}
+      <ResetPasswordComponent form={form} handleResetPassword={handleResetPassword} />
+    </>
+  );
 };
 
 export default ResetPasswordContainer;
