@@ -6,7 +6,11 @@ import SendResetPasswordContainer from "@/containers/Auth/SendResetPassword/Send
 import VerifyEmailContainer from "@/containers/Auth/VerifyEmail/VerifyEmail.container";
 import Layout from "@/components/Layout/Layout";
 import {
+  ANALYTICS_ROUTE,
+  DASHBOARD_ROUTE,
+  DIRECTORIES_ROUTE,
   LOGIN_ROUTE,
+  PROFILE_ROUTE,
   PROJECTS_ROUTE,
   REGISTRATION_ROUTE,
   RESET_PASSWORD_ROUTE,
@@ -14,7 +18,7 @@ import {
   VERIFY_EMAIL_ROUTE,
 } from "@/utils/routes";
 import type { RouteObject } from "react-router-dom";
-
+import DirectoriesContainer from "@/containers/Directories/Directories.container";
 
 const DashboardPage = () => <div>Дашборд</div>;
 const AnalyticsPage = () => <div>Аналитика</div>;
@@ -53,7 +57,7 @@ export const authRoutes: RouteObject[] = [
     ),
   },
   {
-    path: "/dashboard",
+    path: DASHBOARD_ROUTE,
     element: (
       <Layout>
         <DashboardPage />
@@ -61,7 +65,7 @@ export const authRoutes: RouteObject[] = [
     ),
   },
   {
-    path: "/analytics",
+    path: ANALYTICS_ROUTE,
     element: (
       <Layout>
         <AnalyticsPage />
@@ -69,7 +73,15 @@ export const authRoutes: RouteObject[] = [
     ),
   },
   {
-    path: "/profile",
+    path: DIRECTORIES_ROUTE,
+    element: (
+      <Layout>
+        <DirectoriesContainer />
+      </Layout>
+    ),
+  },
+  {
+    path: PROFILE_ROUTE,
     element: (
       <Layout>
         <ProfilePage />

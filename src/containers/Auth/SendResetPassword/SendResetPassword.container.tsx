@@ -6,7 +6,7 @@ import { useSendRequestResetPasswordMutation } from "../api";
 const SendResetPasswordContainer = () => {
   const [form] = useForm<SendResetPasswordFormI>();
 
-  const [sendRequestResetPassword] = useSendRequestResetPasswordMutation()
+  const [sendRequestResetPassword, {isLoading}] = useSendRequestResetPasswordMutation()
 
   const handleSendResetPassword = async () => {
     await form.validateFields()
@@ -15,7 +15,7 @@ const SendResetPasswordContainer = () => {
     sendRequestResetPassword(values)
   }
 
-  return <SendResetPasswordComponent form={form} handleSendResetPassword={handleSendResetPassword} />;
+  return <SendResetPasswordComponent form={form} handleSendResetPassword={handleSendResetPassword} isLoading={isLoading} />;
 };
 
 export default SendResetPasswordContainer;

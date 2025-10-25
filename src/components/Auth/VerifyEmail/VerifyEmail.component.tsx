@@ -6,9 +6,7 @@ import type VerifyEmailFormI from "@/containers/Auth/VerifyEmail/types";
 import AuthLeftPanel from "../AuthLeftPanel";
 import Layout from "@/components/Layout/Layout";
 
-//http://localhost:3000/auth/verify-email/77
-
-const VerifyEmailComponent: FC<VerifyEmailComponentProps> = ({ form, handleVerifyEmail }) => {
+const VerifyEmailComponent: FC<VerifyEmailComponentProps> = ({ form, handleVerifyEmail, isLoading }) => {
   return (
     <Layout>
       <Flex className={styles['container']} align="center" justify="center" style={{ height: "100%" }}>
@@ -22,7 +20,7 @@ const VerifyEmailComponent: FC<VerifyEmailComponentProps> = ({ form, handleVerif
               <Input.OTP />
             </Flex>
           </Form.Item>
-          <Button onClick={handleVerifyEmail} type="primary">
+          <Button loading={isLoading} onClick={handleVerifyEmail} type="primary">
             Отправить письмо
           </Button>
           <Flex justify="center" align="center"></Flex>

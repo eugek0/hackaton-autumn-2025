@@ -9,7 +9,7 @@ import type { RegistrationComponentProps } from "./types";
 import Layout from "@/components/Layout/Layout";
 import AuthLeftPanel from "../AuthLeftPanel";
 
-const RegistrationComponent: FC<RegistrationComponentProps> = ({ form, handleRegistration }) => {
+const RegistrationComponent: FC<RegistrationComponentProps> = ({ form, handleRegistration, isLoading }) => {
   return (
     <Layout>
       <Flex
@@ -36,7 +36,7 @@ const RegistrationComponent: FC<RegistrationComponentProps> = ({ form, handleReg
             <Form.Item<RegistrationFormI> name="name">
               <FloatingLabelInput label="Имя" />
             </Form.Item>
-            <Button onClick={handleRegistration} type="primary">
+            <Button loading={isLoading} onClick={handleRegistration} type="primary">
               Зарегистрироваться
             </Button>
             <Flex align="center" justify="center">
