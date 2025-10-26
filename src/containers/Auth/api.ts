@@ -14,7 +14,7 @@ import type {
 import { fetchMainBaseQuery } from "@/core/store/utils/fetchMainBaseQuery";
 
 export const authApi = createApi({
-  reducerPath: "auth",
+  reducerPath: "authApi",
   baseQuery: fetchMainBaseQuery("/auth", "auth"),
   endpoints: (builder) => ({
     register: builder.mutation<RegisterResponse, RegisterPayload>({

@@ -34,7 +34,7 @@ export interface ProjectData {
 
 export const dashboardApi = createApi({
   reducerPath: 'dashboardApi',
-  baseQuery: fetchMainBaseQuery(),
+  baseQuery: fetchMainBaseQuery('', 'projects'),
   tagTypes: ['Dashboard'],
   endpoints: (builder) => ({
     // ⬇️⬇️⬇️ ИСПРАВЬ НА ОТНОСИТЕЛЬНЫЙ ПУТЬ ⬇️⬇️⬇️

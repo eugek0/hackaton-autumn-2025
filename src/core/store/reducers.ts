@@ -15,4 +15,5 @@ export const reducer = combineReducers({
   [directoryApi.reducerPath]: directoryApi.reducer,
   [serviceApi.reducerPath]: serviceApi.reducer,
   [dashboardApi.reducerPath]: dashboardApi.reducer,
+  [authApi.reducerPath]: authApi.reducer,
 });

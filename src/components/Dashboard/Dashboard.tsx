@@ -17,7 +17,6 @@ import {
   useGetAllProjectsQuery, // ← ДОБАВИЛ ЭТОТ ИМПОРТ
 } from '@/api/dashboardApi';
 import styles from './Dashboard.module.scss';
-import logo from '/img/rostelecom-logo-rus.svg';
 
 // Форматирование чисел
 const formatNumber = (num: number) => {

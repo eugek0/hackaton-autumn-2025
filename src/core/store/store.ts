@@ -17,6 +17,7 @@ export const store = configureStore({
       .concat(directoryApi.middleware)
       .concat(serviceApi.middleware)
       .concat(dashboardApi.middleware)
+      .concat(authApi.middleware)
 });
 
 export type RootState = ReturnType<typeof store.getState>;
