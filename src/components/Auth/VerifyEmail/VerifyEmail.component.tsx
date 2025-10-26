@@ -1,4 +1,4 @@
-import { Button, Flex, Form, Input, InputNumber, Typography } from "antd";
+import { Button, Flex, Form, InputNumber, Typography } from "antd";
 import type { FC } from "react";
 import styles from "./styles.module.scss";
 import type { VerifyEmailComponentProps } from "./types";

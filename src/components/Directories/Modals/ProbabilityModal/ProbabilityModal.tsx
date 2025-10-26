@@ -1,16 +1,5 @@
 import type { ModalProps } from "@/containers/Directories/types";
-import {
-  Button,
-  Card,
-  Form,
-  Input,
-  InputNumber,
-  List,
-  Modal,
-  Select,
-  Space,
-  Typography,
-} from "antd";
+import { Button, Card, Form, InputNumber, List, Modal, Select, Space, Typography } from "antd";
 import { useForm } from "antd/es/form/Form";
 import { useEffect, type FC } from "react";
 import {
@@ -44,14 +33,18 @@ const ProbabilityModal: FC<ModalProps> = ({ onClose, open }) => {
     const values = form.getFieldsValue();
 
     if (user) {
-      await createProbability({ value: values.value, user_create: user?.id, stageId: values.stageId });
+      await createProbability({
+        value: values.value,
+        user_create: user?.id,
+        stageId: values.stageId,
+      });
       await getAllProbability();
       form.resetFields();
     }
   };
 
   const findStage = (stageId: string) => {
-      console.log(stages, stageId)
+    console.log(stages, stageId);
     if (stages?.length) {
       return stages.find((item) => item.value === stageId)?.label;
     }

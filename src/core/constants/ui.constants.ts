@@ -1,6 +1,7 @@
 import type { ModalState } from "../types";
 
-export const MODAL_STATE: ModalState = {
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export const MODAL_STATE: ModalState<any> = {
   opened: false,
   mode: null,
   record: null,
