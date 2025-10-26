@@ -8,9 +8,9 @@ import "@/core/styles/normalize.scss";
 
 const RouterWrapper = () => {
   const isAuth = useAppSelector(isAuthenticatedSelector);
-  const authState = useAppSelector(state => state.authSlice);
+  const authState = useAppSelector(state => state.auth); // ✅ было state.authSlice
 
-  if (authState.isProfileFetching) {
+  if (authState?.isProfileFetching) {
     return <div>Загрузка...</div>;
   }
 

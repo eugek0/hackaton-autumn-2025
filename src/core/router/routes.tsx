@@ -1,3 +1,4 @@
+// src/router/routes.tsx
 import { Projects } from "@/components/Projects";
 import LoginContainer from "@/containers/Auth/Login/Login.container";
 import RegistrationContainer from "@/containers/Auth/registration/Registration.container";
@@ -5,6 +6,7 @@ import ResetPasswordContainer from "@/containers/Auth/ResetPassword/ResetPasswor
 import SendResetPasswordContainer from "@/containers/Auth/SendResetPassword/SendResetPassword.container";
 import VerifyEmailContainer from "@/containers/Auth/VerifyEmail/VerifyEmail.container";
 import Layout from "@/components/Layout/Layout";
+import Dashboard from "@/components/Dashboard/Dashboard";
 import {
   DASHBOARD_ROUTE,
   DIRECTORIES_ROUTE,
@@ -77,10 +79,6 @@ export const authRoutes: RouteObject[] = [
   },
   {
     path: PROJECTS_ROUTE,
-    element: (
-      <Layout>
-        <Projects />
-      </Layout>
-    ),
+    element: <Layout><Projects /></Layout>,
   },
 ];
