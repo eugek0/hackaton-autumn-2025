@@ -38,9 +38,21 @@ export const directoryApi = createApi({
       }),
     }),
 
-    getExpenseStatus: builder.query({
+    getExpenseStatus: builder.query<GetDirectoryResponse, void>({
       query: () => ({
         url: "/expense-status",
+      }),
+    }),
+
+    getExpensesType: builder.query<GetDirectoryResponse, void>({
+      query: () => ({
+        url: "/expense-type",
+      }),
+    }),
+
+    getStages: builder.query<GetDirectoryResponse, void>({
+      query: () => ({
+        url: "/stage",
       }),
     }),
   }),
@@ -53,4 +65,6 @@ export const {
   useGetPaymentsQuery,
   useGetRevenueStatusQuery,
   useGetExpenseStatusQuery,
+  useGetExpensesTypeQuery,
+  useGetStagesQuery,
 } = directoryApi;

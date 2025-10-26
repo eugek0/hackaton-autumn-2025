@@ -9,7 +9,7 @@ export interface ProjectModalProps extends ModalProps {
   options: ProjectModalOptions;
 }
 
-export type ProjectModalDropdown = "segments" | "payments";
+export type ProjectModalDropdown = "segments" | "payments" | "stages";
 
 export type ProjectModalOptions = Record<ProjectModalDropdown, DirectoryRecord[]>;
 

@@ -38,7 +38,7 @@ export const ProjectModal: FC<ProjectModalProps> = ({ options, form, hidden, ...
                       name="stage_id"
                       label="Стадия"
                     >
-                      <Select />
+                      <Select {...PROJECT_SELECT_PROPS} options={options.stages} />
                     </Form.Item>
                     <Form.Item<ProjectModalFields> name="manager" label="Менеджер">
                       <Input />

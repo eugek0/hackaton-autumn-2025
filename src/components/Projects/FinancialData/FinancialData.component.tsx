@@ -35,6 +35,7 @@ export const FinancialData: FC<FinancialDataProps> = ({
 
   const { data: revenueStatus } = useGetRevenueStatusQuery();
   const { data: expenseStatus } = useGetExpenseStatusQuery();
+  const { data: expensesTypes } = useGetExpenseStatusQuery();
 
   const handleTriggerChange = (value: ProjectFinancesYears) => {
     foreignOnChange?.(value);
@@ -156,7 +157,7 @@ export const FinancialData: FC<FinancialDataProps> = ({
                       value
                     )
                   }
-                  options={mode === "income" ? (revenueStatus ?? []) : []}
+                  options={mode === "income" ? (revenueStatus ?? []) : (expensesTypes ?? [])}
                   value={
                     mode === "income"
                       ? (value[year?.format("YYYY") ?? ""]?.[month.eng]?.status ?? null)
@@ -167,6 +168,7 @@ export const FinancialData: FC<FinancialDataProps> = ({
                 />
                 {mode === "consumption" && (
                   <Select
+                    {...PROJECT_SELECT_PROPS}
                     className={styles["select"]}
                     options={expenseStatus}
                     onChange={(value) =>
