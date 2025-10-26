@@ -8,7 +8,6 @@ import VerifyEmailContainer from "@/containers/Auth/VerifyEmail/VerifyEmail.cont
 import Layout from "@/components/Layout/Layout";
 import Dashboard from "@/components/Dashboard/Dashboard";
 import {
-  ANALYTICS_ROUTE,
   DASHBOARD_ROUTE,
   DIRECTORIES_ROUTE,
   LOGIN_ROUTE,
@@ -21,10 +20,6 @@ import {
 } from "@/utils/routes";
 import type { RouteObject } from "react-router-dom";
 import DirectoriesContainer from "@/containers/Directories/Directories.container";
-
-const DashboardPage = () => <div>Дашборд</div>;
-const AnalyticsPage = () => <div>Аналитика</div>;
-const ProfilePage = () => <div>Профиль</div>;
 
 export const unAuthRoutes: RouteObject[] = [
   {
@@ -52,21 +47,17 @@ export const unAuthRoutes: RouteObject[] = [
 export const authRoutes: RouteObject[] = [
   {
     path: "/",
-    element: <Layout><Dashboard /></Layout>,
+    element: (
+      <Layout>
+        23232
+      </Layout>
+    ),
   },
   {
     path: DASHBOARD_ROUTE,
     element: (
       <Layout>
-        <DashboardPage />
-      </Layout>
-    ),
-  },
-  {
-    path: ANALYTICS_ROUTE,
-    element: (
-      <Layout>
-        <AnalyticsPage />
+        3434
       </Layout>
     ),
   },
@@ -82,7 +73,7 @@ export const authRoutes: RouteObject[] = [
     path: PROFILE_ROUTE,
     element: (
       <Layout>
-        <ProfilePage />
+        fff
       </Layout>
     ),
   },
