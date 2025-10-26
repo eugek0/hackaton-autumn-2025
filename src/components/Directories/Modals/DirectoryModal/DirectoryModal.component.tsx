@@ -10,7 +10,7 @@ import {
 export const DirectoryModal: FC<DirectoryModalProps> = ({ url, ...props }) => {
   const [name, setName] = useState<string>("");
 
-  const user_create = useAppSelector((state) => state.authSlice.profile?.id);
+  const user_create = useAppSelector((state) => state.auth.profile?.id);
 
   const { data: records, isFetching, refetch } = useGetDirectoryQuery(url);
   const [createDirectoryRecord, { isLoading: isDirectoryRecordCreating }] =

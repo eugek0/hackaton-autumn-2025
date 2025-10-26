@@ -4,10 +4,10 @@ import Header from "../Header/Header";
 import Footer from "../Footer/Footer";
 import { Main } from '../Main/Main';
 import { useAppSelector } from '@/core/hooks';
-import styles from './styles.module.scss'
+import styles from './styles.module.scss';
 
 const Layout = ({ children }: { children: React.ReactNode }) => {
-  const isAuth = useAppSelector(state => !!state.authSlice.profile);
+  const isAuth = useAppSelector(state => !!state.auth.profile); // ✅ исправлено
 
   // Если не авторизован, показываем простой layout без Main/Sidebar
   if (!isAuth) {

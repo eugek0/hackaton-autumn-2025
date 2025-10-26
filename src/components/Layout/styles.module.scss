@@ -9,4 +9,15 @@
   flex: 1;
   display: flex;
   flex-direction: column;
+  
+  // Добавляем отступ для мобильной версии с сайдбаром
+  @media (max-width: 768px) {
+    padding-bottom: 60px; // Такой же отступ как высота сайдбара в мобильной версии
+  }
+}
+
+// Стили для Footer чтобы он был выше сайдбара
+.footer {
+  position: relative;
+  z-index: 999; // Выше чем сайдбар (998)
 }

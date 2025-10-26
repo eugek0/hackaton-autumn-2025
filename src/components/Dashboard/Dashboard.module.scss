@@ -1,0 +1,288 @@
+// src/components/Dashboard/Dashboard.module.scss
+.dashboardContent {
+  padding: 32px;
+  background: #f9f9fb;
+  min-height: calc(100vh - 64px - 60px);
+  overflow-x: auto;
+}
+
+/* КАРТОЧКА КЕЙСА */
+.caseCard {
+  position: relative;
+  background: #7700FF;
+  color: white;
+  padding: 48px 64px;
+  border-radius: 32px;
+  max-width: 900px;
+  margin: 0 auto 48px;
+  overflow: hidden;
+  box-shadow: 0 16px 48px rgba(119, 0, 255, 0.25);
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 55%;
+    height: 100%;
+    background: white;
+    transform: skewX(-22deg);
+    transform-origin: bottom right;
+    z-index: 0;
+  }
+}
+
+.cardContent {
+  position: relative;
+  z-index: 1;
+  max-width: 58%;
+}
+
+.title {
+  margin: 0 0 16px !important;
+  font-size: 3.2rem !important;
+  font-weight: 800 !important;
+  color: white !important;
+  line-height: 1.1;
+}
+
+.subtitle {
+  font-size: 1.4rem !important;
+  color: white !important;
+  line-height: 1.5;
+  margin: 0;
+  opacity: 0.94;
+}
+
+.logoWrapper {
+  position: absolute;
+  bottom: 32px;
+  right: 32px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: white;
+  padding: 16px 32px;
+  border-radius: 50px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  z-index: 2;
+}
+
+.logo {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.logoText {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #7700FF;
+}
+
+/* СЕКЦИИ */
+.metrics, .charts, .changes, .ganttSection {
+  margin-bottom: 32px;
+}
+
+.metricCard, .chartCard, .changesCard {
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+  transition: transform 0.2s;
+  &:hover { transform: translateY(-4px); }
+}
+
+/* GANTT */
+.ganttSection {
+  background: white;
+  padding: 32px;
+  border-radius: 24px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+}
+
+.ganttTitle {
+  margin-bottom: 24px !important;
+  color: #1a1a1a !important;
+  font-size: 1.8rem !important;
+}
+
+.ganttChart {
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+}
+
+/* АДАПТИВ */
+
+/* 1200px */
+@media (max-width: 1200px) {
+  .caseCard { padding: 40px 50px; max-width: 800px; }
+  .title { font-size: 2.8rem !important; }
+  .subtitle { font-size: 1.3rem !important; }
+  .logoWrapper { padding: 14px 28px; }
+  .logo { width: 44px; height: 44px; }
+}
+
+/* 992px */
+@media (max-width: 992px) {
+  .dashboardContent { padding: 24px; }
+
+  .caseCard {
+    padding: 36px 44px;
+    &::after { width: 60%; }
+  }
+  .cardContent { max-width: 70%; }
+  .title { font-size: 2.5rem !important; }
+  .subtitle { font-size: 1.2rem !important; }
+  .logoWrapper { padding: 12px 24px; }
+  .logo { width: 40px; height: 40px; }
+  .logoText { font-size: 1.3rem; }
+
+  /* Метрики — 2 в ряд */
+  .metrics .ant-col-lg-6 {
+    flex: 0 0 50%;
+    max-width: 50%;
+  }
+
+  /* Графики — 2 в ряд */
+  .charts .ant-col-lg-8 {
+    flex: 0 0 50%;
+    max-width: 50%;
+  }
+}
+
+/* 768px */
+@media (max-width: 768px) {
+  .dashboardContent { padding: 20px; }
+
+  .caseCard {
+    padding: 32px;
+    border-radius: 24px;
+    &::after { display: none; }
+  }
+  .cardContent {
+    max-width: 100%;
+    text-align: center;
+  }
+  .title { font-size: 2.2rem !important; }
+  .subtitle { font-size: 1.1rem !important; }
+
+  .logoWrapper {
+    position: static;
+    margin-top: 24px;
+    justify-content: center;
+    padding: 14px 24px;
+  }
+  .logo { width: 38px; height: 38px; }
+  .logoText { font-size: 1.2rem; }
+
+  /* Метрики — 1 в ряд */
+  .metrics .ant-col-lg-6,
+  .metrics .ant-col-sm-12 {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+
+  /* Графики — 1 в ряд */
+  .charts .ant-col-lg-8 {
+    flex: 0 0 100%;
+    max-width: 100%;
+    margin-bottom: 20px;
+  }
+
+  .chartCard { height: 280px; }
+
+  .ganttSection { padding: 20px; }
+  .ganttTitle { font-size: 1.5rem !important; }
+}
+
+/* 576px */
+/* 576px — МОБИЛЬНЫЕ — ИСПРАВЛЕНО */
+@media (max-width: 576px) {
+  .dashboardContent { padding: 16px; }
+
+  .caseCard {
+    padding: 24px;
+    border-radius: 20px;
+  }
+  .title { font-size: 1.8rem !important; }
+  .subtitle { font-size: 1rem !important; }
+
+  .logoWrapper {
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px 20px;
+  }
+  .logo { width: 36px; height: 36px; }
+  .logoText { font-size: 1.1rem; }
+
+  .metricCard, .chartCard, .changesCard {
+    padding: 14px;
+    margin-bottom: 16px;
+  }
+
+  /* ГРАФИКИ — УВЕЛИЧИВАЕМ ВЫСОТУ */
+  .chartCard {
+    height: 280px !important;
+    min-height: 280px;
+    padding: 12px;
+  }
+
+  /* ОТКЛЮЧАЕМ ЛЕГЕНДУ И ТУЛТИПЫ */
+  .recharts-legend-wrapper, .recharts-tooltip-wrapper {
+    display: none !important;
+  }
+
+  /* УМЕНЬШАЕМ ШРИФТЫ */
+  .recharts-text,
+  .recharts-cartesian-axis-tick-value {
+    font-size: 10px !important;
+  }
+
+  .ganttWrapper {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 8px 0;
+  border-radius: 12px;
+  background: #fff;
+}
+.loading {
+  height: 100vh;
+  // min-height: 400px;
+  font-size: 1.2rem;
+  color: #666;
+}
+
+.ganttWrapper::-webkit-scrollbar {
+  height: 8px;
+}
+
+.ganttWrapper::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+.ganttWrapper::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 4px;
+}
+
+.ganttWrapper::-webkit-scrollbar-thumb:hover {
+  background: #aaa;
+}
+
+  /* УМЕНЬШАЕМ ОТСТУПЫ */
+  .recharts-cartesian-grid line {
+    stroke: #eee;
+    stroke-width: 0.5;
+  }
+
+  /* PIE → СЛИШКОМ МАЛЕНЬКИЙ → ЗАМЕНЯЕМ НА BAR В КОДЕ */
+  .ganttSection { 
+    padding: 16px; 
+  }
+  .ganttTitle { 
+    font-size: 1.3rem !important; 
+    margin-bottom: 16px !important;
+  }
+}

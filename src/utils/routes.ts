@@ -8,5 +8,4 @@ export const RESET_PASSWORD_ROUTE = "/auth/reset-password/:token";
 // authorized routes
 export const PROJECTS_ROUTE = "/projects";
 export const DASHBOARD_ROUTE = "/dashboard";
-export const PROFILE_ROUTE = "/profile";
 export const DIRECTORIES_ROUTE = "/directories";

@@ -7,4 +7,5 @@ export interface ProjectsListProps extends ListProps<Project> {
   onAddClick?: MouseEventHandler<HTMLButtonElement>;
   onEditClick?: (record: Project) => void;
   onDeleteClick?: (record: Project) => void;
+  handleOpenGannt?: (idp: string) => void
 }

@@ -7,10 +7,11 @@ import "@/core/styles/global.scss";
 import "@/core/styles/normalize.scss";
 import { useEffect } from "react";
 import { useLazyGetProfileQuery } from "@/containers/Auth/api";
+import { Flex, Spin } from "antd";
 
 const RouterWrapper = () => {
   const isAuth = useAppSelector(isAuthenticatedSelector);
-  const authState = useAppSelector((state) => state.authSlice);
+  const authState = useAppSelector(state => state.auth); // ✅ было state.authSlice
 
   const [getProfile] = useLazyGetProfileQuery();
 
@@ -18,8 +19,10 @@ const RouterWrapper = () => {
     getProfile();
   }, []);
 
-  if (authState.isProfileFetching) {
-    return <div>Загрузка...</div>;
+  if (authState?.isProfileFetching) {
+    return <Flex align="center" justify="center" style={{height: '100vh'}}>
+      <Spin />
+    </Flex>;
   }
 
   const baseRoutes: RouteObject[] = isAuth ? authRoutes : unAuthRoutes;
@@ -38,4 +41,3 @@ const RouterWrapper = () => {
 };
 
 export default RouterWrapper;
-

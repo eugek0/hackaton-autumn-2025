@@ -1,4 +1,4 @@
-import { createSlice } from "@reduxjs/toolkit";
+import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 import type { AuthState } from "./types";
 import { authApi } from "./api";
 
@@ -10,7 +10,11 @@ export const initialState: AuthState = {
 export const authSlice = createSlice({
   name: "authSlice",
   initialState,
-  reducers: {},
+  reducers: {
+    setProfileNull: (state, action: PayloadAction<null>) => {
+      state.profile = action.payload
+    }
+  },
   extraReducers: (builder) => {
     builder.addMatcher(authApi.endpoints.getProfile.matchPending, (state) => {
       state.isProfileFetching = true;
@@ -30,3 +34,5 @@ export const authSlice = createSlice({
     });
   },
 });
+
+export const {setProfileNull} = authSlice.actions

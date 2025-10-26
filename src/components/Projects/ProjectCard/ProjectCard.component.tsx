@@ -1,7 +1,7 @@
 import { useState, type FC } from "react";
 import { Button, Card, Flex, Tooltip } from "antd";
 import type { ProjectCardProps } from "./types";
-import { DeleteOutlined, EditOutlined, HeatMapOutlined } from "@ant-design/icons";
+import { DeleteOutlined, EditOutlined, HeatMapOutlined ,EyeOutlined } from "@ant-design/icons";
 import styles from "./styles.module.scss";
 import { StatusModal } from "./StatusModal/StatusModal.component";
 import type { ModalState } from "@/core/types";
@@ -11,6 +11,7 @@ import type { Project } from "@/containers/Projects/types";
 export const ProjectCard: FC<ProjectCardProps> = ({
   onEditClick,
   onDeleteClick,
+  handleOpenGannt,
   project,
   ...props
 }) => {
@@ -39,6 +40,10 @@ export const ProjectCard: FC<ProjectCardProps> = ({
         title={name}
         extra={
           <Flex align="center" gap={10}>
+            <Tooltip title="Посмотреть диаграмму">
+                <Button type="text" icon={<EyeOutlined/>} onClick={() => handleOpenGannt?.(project.idp)}/>
+            </Tooltip>
+
             <Tooltip title="Просмотреть статус">
               <Button onClick={handleOpenModal} type="text" icon={<HeatMapOutlined />} />
             </Tooltip>

@@ -1,10 +1,8 @@
-// src/components/Sidebar/sidebar.module.scss
 .sidebarWrapper {
   position: relative;
   height: 100%;
   display: flex;
   flex-direction: column;
-  
 }
 
 .sidebar {
@@ -12,35 +10,42 @@
   min-height: 100%;
   display: flex;
   flex-direction: column;
-  
-  
-  // Скрываем стандартный триггер Ant Design
+  transition: all 0.3s ease-in-out;
+
   :global(.ant-layout-sider-trigger) {
     display: none !important;
   }
 }
 
-.sidebarContent {
+.sidebarTop {
   flex: 1;
   display: flex;
   flex-direction: column;
+  height: 100%;
+  min-height: 100%;
   overflow: hidden;
-  background: #1890ff;
+  transition: all 0.3s ease-in-out;
 }
 
 .collapseButtonContainer {
-  padding: 16px;
+  padding: 12px;
   display: flex;
   justify-content: center;
   align-items: center;
-  flex-shrink: 0; // Чтобы не сжимался
-  margin-top: 400px;
+  flex-shrink: 0;
+  margin-top: auto;
+  border-top: 2px solid #f0f0f0;
+  border-bottom: 2px solid #f0f0f0;
+  border-left: 2px solid #f0f0f0;
+  border-right: 2px solid #f0f0f0;
+  transition: all 0.3s ease-in-out;
+  background: white;
 }
 
 .collapseButton {
-  width: 40px;
-  height: 40px;
-  min-width: 40px;
+  width: 200px !important;
+  height: 46px;
+  min-width: 58px;
   border-radius: 6px !important;
   background: #fafafa !important;
   border: 1px solid #f0f0f0 !important;
@@ -48,15 +53,18 @@
   align-items: center;
   justify-content: center;
   padding: 0 !important;
-  
+  line-height: 1 !important;
+  transition: all 0.25s ease-in-out;
+
   &:hover {
-    background: #e6f7ff !important;
-    border-color: #1890ff !important;
+    background: rgba(255, 165, 0, 0.8) !important;
+    border-color: orange !important;
   }
-  
+
   :global(.anticon) {
     font-size: 16px;
     color: #000;
+    transition: color 0.25s, font-size 0.25s ease-in-out;
   }
 }
 
@@ -64,17 +72,22 @@
   padding: 16px;
   border-bottom: 1px solid #f0f0f0;
   text-align: center;
-  flex-shrink: 0; // Чтобы не сжимался
+  flex-shrink: 0;
+  transition: all 0.3s ease-in-out;
 }
 
 .userAvatar {
-  background: #1890ff;
+  width: 50px;
+  height: 50px;
+  background: orange;
+  transition: all 0.3s ease-in-out;
 }
 
 .userDetails {
   display: flex;
   flex-direction: column;
   text-align: left;
+  transition: all 0.3s ease-in-out;
 }
 
 .userName {
@@ -82,6 +95,7 @@
   font-size: 14px;
   line-height: 1.4;
   margin-bottom: 4px;
+  transition: font-size 0.3s ease-in-out;
 }
 
 .userEmail {
@@ -90,6 +104,11 @@
   display: flex;
   align-items: center;
   width: 190px;
+  transition: all 0.3s ease-in-out;
+}
+
+.menuItemText {
+  font-size: 14px;
 }
 
 .menu {
@@ -97,31 +116,189 @@
   flex: 1;
   overflow-y: auto;
   overflow-x: hidden;
-  
+  transition: all 0.3s ease-in-out;
+
   :global(.ant-menu-item) {
     margin: 4px 8px;
     border-radius: 6px;
     height: 40px;
     line-height: 40px;
+    transition: all 0.3s ease-in-out;
   }
-  
+
   :global(.ant-menu-item-selected) {
     background-color: #e6f7ff;
   }
 }
 
-// Адаптивность
-@media (max-width: 768px) {
-  .collapseButtonContainer {
-    padding: 12px;
+.menuItems-text{
+  font-size: 200px;
+}
+
+/* ——— адаптив ——— */
+
+@media (max-width: 1200px) {
+  :global(.ant-layout-sider) {
+    width: 200px !important;
+    min-width: 200px !important;
+    max-width: 200px !important;
+    transition: all 0.3s ease-in-out;
   }
-  
+
+  :global(.ant-layout-sider-collapsed) {
+    width: 80px !important;
+    min-width: 80px !important;
+    max-width: 80px !important;
+  }
+
+  .userAvatar {
+    width: 45px;
+    height: 45px;
+  }
+
+  .userName {
+    font-size: 13px;
+  }
+
+  .userEmail {
+    font-size: 11.5px;
+  }
+
+  .menuItemText {
+    font-size: 13px;
+  }
+
   .collapseButton {
-    width: 36px;
-    height: 36px;
-    
+    width: 32px;
+    height: 32px;
+
     :global(.anticon) {
       font-size: 14px;
+    }
+  }
+}
+
+@media (max-width: 992px) {
+  :global(.ant-layout-sider) {
+    width: 160px !important;
+    min-width: 160px !important;
+    max-width: 160px !important;
+  }
+
+  :global(.ant-layout-sider-collapsed) {
+    width: 64px !important;
+    min-width: 64px !important;
+    max-width: 64px !important;
+  }
+
+  .userAvatar {
+    width: 40px;
+    height: 40px;
+  }
+
+  .userName {
+    font-size: 11px;
+  }
+
+  .userEmail {
+    font-size: 9px;
+  }
+
+  .menuItemText {
+    font-size: 12px;
+  }
+  .collapseButton {
+    width: 26px;
+    height: 26px;
+
+    :global(.anticon) {
+      font-size: 10px;
+    }
+  }
+}
+
+/* планшеты */
+@media (max-width: 768px) {
+  :global(.ant-layout-sider) {
+    width: 140px !important;
+    min-width: 140px !important;
+    max-width: 140px !important;
+  }
+
+  :global(.ant-layout-sider-collapsed) {
+    width: 60px !important;
+    min-width: 60px !important;
+    max-width: 60px !important;
+  }
+
+  .userAvatar {
+    width: 35px;
+    height: 35px;
+  }
+
+  .userName {
+    font-size: 9px;
+  }
+
+  .userEmail {
+    font-size: 8px;
+  }
+
+  .menuItemText {
+    font-size: 10px;
+  }
+
+  .collapseButton {
+    width: 24px;
+    height: 24px;
+
+    :global(.anticon) {
+      font-size: 9px;
+    }
+  }
+}
+
+/* мобильные устройства */
+@media (max-width: 576px) {
+  :global(.ant-layout-sider) {
+    width: 120px !important;
+    min-width: 120px !important;
+    max-width: 120px !important;
+  }
+
+  :global(.ant-layout-sider-collapsed) {
+    width: 52px !important;
+    min-width: 52px !important;
+    max-width: 52px !important;
+  }
+
+  .userAvatar {
+    width: 30px;
+    height: 30px;
+  }
+
+  .userInfo {
+    padding: 6px;
+  }
+
+  .userName {
+    font-size: 8.5px;
+  }
+
+  .userEmail {
+    font-size: 7.5px;
+  }
+
+  .menuItemText {
+    font-size: 8px;
+  }
+
+  .collapseButton {
+    width: 22px;
+    height: 22px;
+
+    :global(.anticon) {
+      font-size: 10px;
     }
   }
 }
