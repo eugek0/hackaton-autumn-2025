@@ -7,6 +7,7 @@ import {
   MenuFoldOutlined,
   MenuUnfoldOutlined,
   AuditOutlined,
+  ProjectOutlined,
 } from "@ant-design/icons";
 import { useAppSelector } from "@/core/hooks";
 import { useNavigate, useLocation } from "react-router-dom";

@@ -5,9 +5,9 @@ import { FinancialData } from "../FinancialData/FinancialData.component";
 import styles from "./styles.module.scss";
 import { REQUIRED_RULE } from "@/core/constants/form.constants";
 import { FINANCIAL_RULE } from "../FinancialData/constants";
-import { FORM_INITIAL_VALUES } from "./constants";
+import { FORM_INITIAL_VALUES, PROJECT_SELECT_PROPS } from "./constants";
 
-export const ProjectModal: FC<ProjectModalProps> = ({ form, hidden, ...props }) => {
+export const ProjectModal: FC<ProjectModalProps> = ({ options, form, hidden, ...props }) => {
   return (
     <Modal width={1200} centered {...props}>
       <Form form={form} initialValues={FORM_INITIAL_VALUES}>
@@ -26,24 +26,33 @@ export const ProjectModal: FC<ProjectModalProps> = ({ form, hidden, ...props }) 
                     <Form.Item<ProjectModalFields> name="description" label="Описание">
                       <Input />
                     </Form.Item>
+                    <Form.Item<ProjectModalFields> rules={REQUIRED_RULE} name="inn" label="ИНН">
+                      <Input />
+                    </Form.Item>
                     <Form.Item<ProjectModalFields>
                       rules={REQUIRED_RULE}
                       name="segment_id"
                       label="Сегмент"
                     >
-                      <Select />
+                      <Select {...PROJECT_SELECT_PROPS} options={options.segments} />
                     </Form.Item>
-                    <Form.Item<ProjectModalFields> name="stage_id" label="Стадия">
-                      <Select />
+                    <Form.Item<ProjectModalFields>
+                      rules={REQUIRED_RULE}
+                      name="stage_id"
+                      label="Стадия"
+                    >
+                      <Select {...PROJECT_SELECT_PROPS} options={options.stages} />
                     </Form.Item>
                     <Form.Item<ProjectModalFields> name="manager" label="Менеджер">
-                      <Select />
+                      <Input />
                     </Form.Item>
-                    <Form.Item<ProjectModalFields> name="service_id" label="Сервис">
-                      <Select />
-                    </Form.Item>
+                    {
+                      // <Form.Item<ProjectModalFields> name="service_id" label="Сервис">
+                      //   <Select />
+                      // </Form.Item>
+                    }
                     <Form.Item<ProjectModalFields> name="payment_type_id" label="Тип оплаты">
-                      <Select />
+                      <Select {...PROJECT_SELECT_PROPS} options={options.payments} />
                     </Form.Item>
                     <Form.Item<ProjectModalFields>
                       name="implementation_probability"
@@ -51,12 +60,12 @@ export const ProjectModal: FC<ProjectModalProps> = ({ form, hidden, ...props }) 
                     >
                       <InputNumber />
                     </Form.Item>
-                    <Form.Item<ProjectModalFields> name="realization_year" label="Год реализации">
-                      <DatePicker picker="year" />
-                    </Form.Item>
                   </div>
 
                   <div>
+                    <Form.Item<ProjectModalFields> name="realization_year" label="Год реализации">
+                      <DatePicker picker="year" />
+                    </Form.Item>
                     <Form.Item<ProjectModalFields>
                       name="industry_solution"
                       label="Отраслевое решение"
@@ -107,15 +116,15 @@ export const ProjectModal: FC<ProjectModalProps> = ({ form, hidden, ...props }) 
                         <Input />
                       </Form.Item>
                     )}
+                  </div>
+
+                  <div>
                     <Form.Item<ProjectModalFields>
                       name="current_status"
                       label="Текущий статус по проекту"
                     >
                       <Input />
                     </Form.Item>
-                  </div>
-
-                  <div>
                     <Form.Item<ProjectModalFields>
                       name="done_in_period"
                       label="Что сделано за период"
@@ -130,6 +139,13 @@ export const ProjectModal: FC<ProjectModalProps> = ({ form, hidden, ...props }) 
                     </Form.Item>
                     {/** TODO: Не понятно что за хуйня */}
                     <Form.Item<ProjectModalFields> name="system_comment" label="Комментарий">
+                      <Input />
+                    </Form.Item>
+                    <Form.Item<ProjectModalFields>
+                      rules={REQUIRED_RULE}
+                      name="organization_name"
+                      label="Имя организации"
+                    >
                       <Input />
                     </Form.Item>
                   </div>

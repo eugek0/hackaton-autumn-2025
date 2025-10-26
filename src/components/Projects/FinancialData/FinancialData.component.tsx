@@ -8,13 +8,15 @@ import {
   FINANCIAL_INITIAL_YEAR_INCOME,
 } from "./constants";
 import type { ProjectFinancesYears } from "@/containers/Projects/types";
-import { DeleteOutlined, PlusOutlined } from "@ant-design/icons";
+import { DeleteFilled, PlusOutlined } from "@ant-design/icons";
 import { Dayjs } from "dayjs";
 import type { DatePickerProps } from "antd/lib";
 import type { Nullable } from "@/core/generics";
 import { omit } from "lodash";
 import useModal from "antd/es/modal/useModal";
 import type { Month } from "@/core/types";
+import { useGetExpenseStatusQuery, useGetRevenueStatusQuery } from "@/containers/Directories/api";
+import { PROJECT_SELECT_PROPS } from "../ProjectModal/constants";
 
 const { Text } = Typography;
 
@@ -30,6 +32,10 @@ export const FinancialData: FC<FinancialDataProps> = ({
   const [disabled, setDisabled] = useState<boolean>(true);
   const [year, setYear] = useState<Nullable<Dayjs>>(null);
   const [modal, context] = useModal();
+
+  const { data: revenueStatus } = useGetRevenueStatusQuery();
+  const { data: expenseStatus } = useGetExpenseStatusQuery();
+  const { data: expensesTypes } = useGetExpenseStatusQuery();
 
   const handleTriggerChange = (value: ProjectFinancesYears) => {
     foreignOnChange?.(value);
@@ -109,11 +115,18 @@ export const FinancialData: FC<FinancialDataProps> = ({
             <Flex gap={5}>
               <DatePicker onChange={handleChangeYear} picker="year" allowClear={false} />
               {!isEdit && (
-                <Button onClick={handleAddYear} icon={<PlusOutlined />} disabled={!year}>
+                <Button
+                  onClick={handleAddYear}
+                  icon={<PlusOutlined />}
+                  disabled={!year}
+                  type="primary"
+                >
                   Добавить
                 </Button>
               )}
-              {isEdit && <Button onClick={handleDeleteYear} icon={<DeleteOutlined />} danger />}
+              {isEdit && (
+                <Button onClick={handleDeleteYear} icon={<DeleteFilled />} type="primary" danger />
+              )}
             </Flex>
           </Flex>
           <Flex gap={15} vertical>
@@ -136,6 +149,7 @@ export const FinancialData: FC<FinancialDataProps> = ({
                   disabled={disabled}
                 />
                 <Select
+                  {...PROJECT_SELECT_PROPS}
                   onChange={(value) =>
                     handleChangeMonthInput(
                       month.eng,
@@ -143,6 +157,7 @@ export const FinancialData: FC<FinancialDataProps> = ({
                       value
                     )
                   }
+                  options={mode === "income" ? (revenueStatus ?? []) : (expensesTypes ?? [])}
                   value={
                     mode === "income"
                       ? (value[year?.format("YYYY") ?? ""]?.[month.eng]?.status ?? null)
@@ -153,7 +168,9 @@ export const FinancialData: FC<FinancialDataProps> = ({
                 />
                 {mode === "consumption" && (
                   <Select
+                    {...PROJECT_SELECT_PROPS}
                     className={styles["select"]}
+                    options={expenseStatus}
                     onChange={(value) =>
                       handleChangeMonthInput(month.eng, "consumption_status", value)
                     }

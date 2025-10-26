@@ -1,5 +1,10 @@
 import type { NullableRecord } from "@/core/generics";
 import type { ProjectModalFields } from "./types";
+import type { SelectProps } from "antd";
+
+export const PROJECT_SELECT_PROPS: SelectProps = {
+  fieldNames: { label: "name", value: "id" },
+};
 
 export const FORM_INITIAL_VALUES: Omit<NullableRecord<ProjectModalFields>, "idp"> = {
   name: null,
