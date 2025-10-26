@@ -10,6 +10,8 @@ import StagesModal from "@/components/Directories/Modals/StagesModal/StagesModal
 import type { FC } from "react";
 import type { ModalProps } from "./types";
 import ServiceCategoryModal from "@/components/Directories/Modals/ServiceCategoryModal/ServiceCategoryModal";
+import ProbabilityModal from "@/components/Directories/Modals/ProbabilityModal/ProbabilityModal";
+import ExpensesCategoriesModal from "@/components/Directories/Modals/ExpensesCategoriesModal/ExpensesCategoriesModal";
 
 export const modalsMap: Record<string, FC<ModalProps>> = {
   services: ServiceModal,
@@ -22,4 +24,6 @@ export const modalsMap: Record<string, FC<ModalProps>> = {
   revenueStatus: RevenueStatusModal,
   expensesStatus: ExpensesStatusModal,
   servicesCategory: ServiceCategoryModal,
+  probability: ProbabilityModal,
+  expensesCategories: ExpensesCategoriesModal 
 };

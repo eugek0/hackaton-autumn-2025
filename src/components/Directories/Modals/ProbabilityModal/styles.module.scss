@@ -1,0 +1,61 @@
+.modal {
+  .ant-modal-content {
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  }
+
+  .ant-modal-title {
+    font-weight: 600;
+    font-size: 18px;
+    text-align: center;
+  }
+}
+
+.form {
+  margin-bottom: 16px;
+
+  .ant-input {
+    border-radius: 8px;
+    padding: 6px 10px;
+  }
+
+  .ant-btn {
+    border-radius: 8px;
+    font-weight: 500;
+  }
+}
+
+.listWrapper {
+  margin-top: 12px;
+
+  h5 {
+    margin-bottom: 12px;
+    font-size: 16px;
+    font-weight: 500;
+    color: #333;
+  }
+}
+
+.card {
+  border-radius: 10px;
+  background-color: #fafafa;
+  transition: all 0.2s ease;
+  cursor: pointer;
+
+  &:hover {
+    background-color: #f0f5ff;
+    transform: translateY(-2px);
+  }
+}
+
+.cardContent {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.itemName {
+  font-size: 15px;
+  font-weight: 500;
+  color: #262626;
+}

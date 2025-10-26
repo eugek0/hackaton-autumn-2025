@@ -1,6 +1,6 @@
 import { fetchMainBaseQuery } from "@/core/store/utils/fetchMainBaseQuery";
 import { createApi } from "@reduxjs/toolkit/query/react";
-import type { GetAllServiceCategoryResponse } from "./types";
+import type { CreateServiceCategoryPayload, GetAllServiceCategoryResponse } from "./types";
 
 
 export const servicesCategoryApi = createApi({
@@ -12,7 +12,7 @@ export const servicesCategoryApi = createApi({
                 url: '',
             })
         }),
-        createServiceCategory: builder.mutation<void, any>({
+        createServiceCategory: builder.mutation<void, CreateServiceCategoryPayload>({
             query: (body) => ({
                 url: '',
                 method: 'POST',
@@ -23,6 +23,6 @@ export const servicesCategoryApi = createApi({
 })
 
 export const {
-    useGetAllServiceCategoryQuery,
     useCreateServiceCategoryMutation,
+    useLazyGetAllServiceCategoryQuery,
 } = servicesCategoryApi
