@@ -4,11 +4,13 @@ import type { ProjectModalFields, ProjectModalProps } from "./types";
 import { FinancialData } from "../FinancialData/FinancialData.component";
 import styles from "./styles.module.scss";
 import { REQUIRED_RULE } from "@/core/constants/form.constants";
+import { FINANCIAL_RULE } from "../FinancialData/constants";
+import { FORM_INITIAL_VALUES } from "./constants";
 
 export const ProjectModal: FC<ProjectModalProps> = ({ form, hidden, ...props }) => {
   return (
     <Modal width={1200} centered {...props}>
-      <Form form={form}>
+      <Form form={form} initialValues={FORM_INITIAL_VALUES}>
         <Tabs
           items={[
             {
@@ -21,11 +23,7 @@ export const ProjectModal: FC<ProjectModalProps> = ({ form, hidden, ...props }) 
                     <Form.Item<ProjectModalFields> rules={REQUIRED_RULE} name="name" label="Проект">
                       <Input />
                     </Form.Item>
-                    <Form.Item<ProjectModalFields>
-                      rules={REQUIRED_RULE}
-                      name="description"
-                      label="Описание"
-                    >
+                    <Form.Item<ProjectModalFields> name="description" label="Описание">
                       <Input />
                     </Form.Item>
                     <Form.Item<ProjectModalFields>
@@ -144,14 +142,22 @@ export const ProjectModal: FC<ProjectModalProps> = ({ form, hidden, ...props }) 
               forceRender: true,
               children: (
                 <Flex gap={15}>
-                  <Form.Item<ProjectModalFields> name="project_finances_cost" noStyle>
+                  <Form.Item<ProjectModalFields>
+                    rules={FINANCIAL_RULE}
+                    name="project_finances_cost"
+                    noStyle
+                  >
                     <FinancialData
                       className={styles["financial-data"]}
                       mode="income"
                       title="Информация о выручке проекта"
                     />
                   </Form.Item>
-                  <Form.Item<ProjectModalFields> name="project_finances_revenue" noStyle>
+                  <Form.Item<ProjectModalFields>
+                    rules={FINANCIAL_RULE}
+                    name="project_finances_revenue"
+                    noStyle
+                  >
                     <FinancialData
                       className={styles["financial-data"]}
                       mode="consumption"

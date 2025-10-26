@@ -1,5 +1,7 @@
 import type { ProjectFinancesMonths } from "@/containers/Projects/types";
 import type { ProjectMonth } from "./types";
+import type { Rule } from "antd/es/form";
+import { isEmpty } from "lodash";
 
 export const FINANCIAL_DATA_MONTHS: ProjectMonth[] = [
   { rus: "Январь", eng: "january" },
@@ -31,3 +33,30 @@ export const FINANCIAL_INITIAL_YEAR_CONSUMPTION = FINANCIAL_DATA_MONTHS.reduce(
   }),
   {}
 ) as ProjectFinancesMonths;
+
+export const FINANCIAL_RULE: [Rule] = [
+  {
+    required: true,
+    message: "Обязательное поле",
+    validateTrigger: "onFinish",
+    validator: (_, value) => {
+      if (
+        isEmpty(value) ||
+        Object.values(value).every(
+          (month) =>
+            typeof month === "object" &&
+            month !== null &&
+            Object.values(month).every(
+              (financial) =>
+                typeof financial === "object" &&
+                financial !== null &&
+                Object.values(financial).every((input) => !input)
+            )
+        )
+      )
+        return Promise.reject();
+
+      return Promise.resolve();
+    },
+  },
+];

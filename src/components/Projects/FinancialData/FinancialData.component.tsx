@@ -39,7 +39,7 @@ export const FinancialData: FC<FinancialDataProps> = ({
   const handleChangeYear: DatePickerProps["onChange"] = (year) => {
     setYear(year);
 
-    if (Object.keys(value).includes(year.format("YYYY-MM-DD"))) {
+    if (Object.keys(value).includes(year.format("YYYY"))) {
       setIsEdit(true);
       setDisabled(false);
     } else {
@@ -51,9 +51,9 @@ export const FinancialData: FC<FinancialDataProps> = ({
   const handleAddYear = () => {
     if (!year) return;
 
-    setValue({
+    handleTriggerChange({
       ...value,
-      [year?.format("YYYY-MM-DD")]:
+      [year?.format("YYYY")]:
         mode === "income" ? FINANCIAL_INITIAL_YEAR_INCOME : FINANCIAL_INITIAL_YEAR_CONSUMPTION,
     });
     setIsEdit(true);
@@ -70,7 +70,7 @@ export const FinancialData: FC<FinancialDataProps> = ({
 
     if (!result) return;
 
-    setValue(omit(value, year.format("YYYY-MM-DD")));
+    handleTriggerChange(omit(value, year.format("YYYY")));
 
     setDisabled(true);
     setIsEdit(false);
@@ -83,7 +83,7 @@ export const FinancialData: FC<FinancialDataProps> = ({
   ) => {
     if (!year) return;
 
-    const yearKey = year.format("YYYY-MM-DD");
+    const yearKey = year.format("YYYY");
 
     handleTriggerChange({
       ...value,
@@ -132,7 +132,7 @@ export const FinancialData: FC<FinancialDataProps> = ({
                 <Text className={styles["label"]}>{month.rus}</Text>
                 <InputNumber
                   onChange={(value) => handleChangeMonthInput(month.eng, "sum", value)}
-                  value={value[year?.format("YYYY-MM-DD") ?? ""]?.[month.eng]?.sum ?? null}
+                  value={value[year?.format("YYYY") ?? ""]?.[month.eng]?.sum ?? null}
                   disabled={disabled}
                 />
                 <Select
@@ -145,9 +145,8 @@ export const FinancialData: FC<FinancialDataProps> = ({
                   }
                   value={
                     mode === "income"
-                      ? (value[year?.format("YYYY-MM-DD") ?? ""]?.[month.eng]?.status ?? null)
-                      : (value[year?.format("YYYY-MM-DD") ?? ""]?.[month.eng]?.consumption_type ??
-                        null)
+                      ? (value[year?.format("YYYY") ?? ""]?.[month.eng]?.status ?? null)
+                      : (value[year?.format("YYYY") ?? ""]?.[month.eng]?.consumption_type ?? null)
                   }
                   className={mode === "income" ? styles["select-big"] : styles["select"]}
                   disabled={disabled}
@@ -159,8 +158,7 @@ export const FinancialData: FC<FinancialDataProps> = ({
                       handleChangeMonthInput(month.eng, "consumption_status", value)
                     }
                     value={
-                      value[year?.format("YYYY-MM-DD") ?? ""]?.[month.eng]?.consumption_status ??
-                      null
+                      value[year?.format("YYYY") ?? ""]?.[month.eng]?.consumption_status ?? null
                     }
                     disabled={disabled}
                   />

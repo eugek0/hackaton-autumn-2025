@@ -3,7 +3,7 @@ import { reducer } from "./reducers";
 import { authApi } from "@/containers/Auth/api";
 import { projectsApi } from "@/containers/Projects/api";
 import { servicesCategoryApi } from "@/components/Directories/Modals/ServiceCategoryModal/api";
-import { directoryApi } from "@/components/Directories/Modals/DirectoryModal/api";
+import { directoryApi } from "@/containers/Directories/api";
 import { serviceApi } from "@/components/Directories/Modals/ServiceModal/api";
 
 export const store = configureStore({

@@ -5,7 +5,6 @@ import type { ModalState } from "@/core/types";
 import { MODAL_STATE } from "@/core/constants";
 import { ProjectModal } from "@/components/Projects/ProjectModal";
 import { useForm, useWatch } from "antd/es/form/Form";
-import type { Project } from "../types";
 import type { ProjectModalFields } from "@/components/Projects/ProjectModal/types";
 
 export const ProjectsListContainer: FC = () => {
