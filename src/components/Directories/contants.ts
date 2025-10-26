@@ -33,12 +33,12 @@ export const directories: DirectoryCardI[] = [
     value: 'stages',
   },
   {
-    title: "Вероятностей",
+    title: "Справочник вероятностей",
     value: 'probability',
   },
   {
     title: "Справочник видов затрат",
-    value: "expenses-types"
+    value: "expensesTypes"
   },
   {
     title: "Справочник статей затрат",

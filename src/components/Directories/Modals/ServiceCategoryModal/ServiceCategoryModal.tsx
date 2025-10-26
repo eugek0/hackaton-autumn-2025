@@ -20,7 +20,7 @@ const ServiceCategoryModal: FC<ModalProps> = ({ open, onClose }) => {
     const values = form.getFieldsValue();
 
     if (user) {
-      createServiceCategory({ name: values.name, user_create: user?.id });
+      await createServiceCategory({ name: values.name, user_create: user?.id });
       await getAllServiceCategory();
       form.resetFields();
     }

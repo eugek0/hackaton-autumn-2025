@@ -1,6 +1,6 @@
 import { fetchMainBaseQuery } from "@/core/store/utils/fetchMainBaseQuery";
 import { createApi } from "@reduxjs/toolkit/query/react";
-import type { GetAllServiceCategoryResponse } from "./types";
+import type { CreateServiceCategoryPayload, GetAllServiceCategoryResponse } from "./types";
 
 
 export const servicesCategoryApi = createApi({

@@ -16,8 +16,8 @@ export interface GetAllServicesResponse {
 
 export interface GetAllProbabilityResponse {
   id: string;
-  stage_id: string;
-  name: string;
+  stageId: string;
+  value: string;
   user_create: string;
 }
 
@@ -28,7 +28,7 @@ export interface GetAllStagesResponse {
 }
 
 export interface CreateProbabilityPayload {
-  name: string;
+  value: number;
   user_create: number;
   stageId: string;
 }

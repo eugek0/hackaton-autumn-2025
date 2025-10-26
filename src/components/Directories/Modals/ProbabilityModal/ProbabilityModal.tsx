@@ -1,5 +1,16 @@
 import type { ModalProps } from "@/containers/Directories/types";
-import { Button, Card, Form, Input, List, Modal, Select, Space, Typography } from "antd";
+import {
+  Button,
+  Card,
+  Form,
+  Input,
+  InputNumber,
+  List,
+  Modal,
+  Select,
+  Space,
+  Typography,
+} from "antd";
 import { useForm } from "antd/es/form/Form";
 import { useEffect, type FC } from "react";
 import {
@@ -13,7 +24,7 @@ import { userSelector } from "@/containers/Auth/selectors";
 
 interface ProbabilityFormI {
   stageId: string;
-  name: string;
+  value: number;
 }
 
 const ProbabilityModal: FC<ModalProps> = ({ onClose, open }) => {
@@ -33,13 +44,14 @@ const ProbabilityModal: FC<ModalProps> = ({ onClose, open }) => {
     const values = form.getFieldsValue();
 
     if (user) {
-      createProbability({ name: values.name, user_create: user?.id, stageId: values.stageId });
+      await createProbability({ value: values.value, user_create: user?.id, stageId: values.stageId });
       await getAllProbability();
       form.resetFields();
     }
   };
 
   const findStage = (stageId: string) => {
+      console.log(stages, stageId)
     if (stages?.length) {
       return stages.find((item) => item.value === stageId)?.label;
     }
@@ -53,14 +65,14 @@ const ProbabilityModal: FC<ModalProps> = ({ onClose, open }) => {
       open={open}
     >
       <Form form={form}>
-        <Form.Item<ProbabilityFormI> name="name" label="Название">
-          <Input />
+        <Form.Item<ProbabilityFormI> name="value" label="Вероятность">
+          <InputNumber min={10} max={100} step={10} />
         </Form.Item>
-        <Form.Item<ProbabilityFormI> name="name" label="Этап">
+        <Form.Item<ProbabilityFormI> name="stageId" label="Этап">
           <Select options={stages ?? []} />
         </Form.Item>
         <Button onClick={handleCreate} type="primary">
-            Добавить
+          Добавить
         </Button>
       </Form>
       <div className={styles.listWrapper}>
@@ -76,9 +88,12 @@ const ProbabilityModal: FC<ModalProps> = ({ onClose, open }) => {
           loading={isLoading}
           renderItem={(item) => (
             <Card size="small" className={styles.card}>
-              <Space direction="horizontal" align="center" className={styles.cardContent}>
+              <Space direction="vertical" className={styles.cardContent}>
                 <Typography.Text className={styles.itemName}>
-                  {findStage(item.stage_id)}
+                  Вероятность: {item.value}
+                </Typography.Text>
+                <Typography.Text className={styles.itemCategory}>
+                  Этап: {findStage(item.stageId)}
                 </Typography.Text>
               </Space>
             </Card>

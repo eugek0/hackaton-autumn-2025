@@ -31,7 +31,7 @@ const ExpensesCategoriesModal: FC<ModalProps> = ({ open, onClose }) => {
     const values = form.getFieldsValue();
 
     if (user) {
-      createExpenseCategories({ name: values.name, user_create: user?.id, typeId: values.typeId });
+      await createExpenseCategories({ name: values.name, user_create: user?.id, typeId: values.typeId });
       await getAllExpenseCategories();
       form.resetFields();
     }
@@ -49,7 +49,13 @@ const ExpensesCategoriesModal: FC<ModalProps> = ({ open, onClose }) => {
   };
 
   return (
-    <Modal title="Справочник статей затрат" open={open} onCancel={onClose}>
+    <Modal
+      okButtonProps={{ hidden: true }}
+      cancelText="Закрыть"
+      title="Справочник статей затрат"
+      open={open}
+      onCancel={onClose}
+    >
       <Form form={form}>
         <Form.Item<ExpensesCategoriesForm> name="name" label="Название">
           <Input />
@@ -74,9 +80,12 @@ const ExpensesCategoriesModal: FC<ModalProps> = ({ open, onClose }) => {
           loading={isLoading}
           renderItem={(item) => (
             <Card size="small" className={styles.card}>
-              <Space direction="horizontal" align="center" className={styles.cardContent}>
+              <Space direction="vertical" className={styles.cardContent}>
                 <Typography.Text className={styles.itemName}>
-                  {findType(item.typeId)}
+                    Статья затрат: {item.name}
+                </Typography.Text>
+                <Typography.Text className={styles.itemCategory}>
+                  Вид затрат: {findType(item.typeId)}
                 </Typography.Text>
               </Space>
             </Card>
