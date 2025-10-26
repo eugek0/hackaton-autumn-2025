@@ -1,8 +1,11 @@
 import { Button, Flex, Input, List, Modal, Typography } from "antd";
 import { useState, type ChangeEventHandler, type FC } from "react";
 import type { DirectoryModalProps } from "./types";
-import { useCreateDirectoryRecordMutation, useGetDirectoryQuery } from "./api";
 import { useAppSelector } from "@/core/hooks";
+import {
+  useCreateDirectoryRecordMutation,
+  useGetDirectoryQuery,
+} from "@/containers/Directories/api";
 
 export const DirectoryModal: FC<DirectoryModalProps> = ({ url, ...props }) => {
   const [name, setName] = useState<string>("");
@@ -10,7 +13,8 @@ export const DirectoryModal: FC<DirectoryModalProps> = ({ url, ...props }) => {
   const user_create = useAppSelector((state) => state.authSlice.profile?.id);
 
   const { data: records, isFetching, refetch } = useGetDirectoryQuery(url);
-  const [createDirectoryRecord] = useCreateDirectoryRecordMutation();
+  const [createDirectoryRecord, { isLoading: isDirectoryRecordCreating }] =
+    useCreateDirectoryRecordMutation();
 
   const handleChange: ChangeEventHandler<HTMLInputElement> = (event) => {
     setName(event.target.value);
@@ -24,15 +28,20 @@ export const DirectoryModal: FC<DirectoryModalProps> = ({ url, ...props }) => {
         user_create: user_create ?? 1,
       },
     });
-    refetch();
     setName("");
+    refetch();
   };
 
   return (
     <Modal okButtonProps={{ hidden: true }} cancelText="Закрыть" {...props}>
       <Flex gap={10} vertical>
         <Input onChange={handleChange} value={name} />
-        <Button onClick={handleClickAdd} type="primary" disabled={!name}>
+        <Button
+          onClick={handleClickAdd}
+          type="primary"
+          disabled={!name}
+          loading={isDirectoryRecordCreating}
+        >
           Добавить
         </Button>
       </Flex>
