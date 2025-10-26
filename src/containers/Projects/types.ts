@@ -54,3 +54,7 @@ export interface GetProjectsPayload {
 export interface GetProjectsResponse extends Notification {
   result: Nullable<Project[]>;
 }
+
+export interface DeleteProjectsPayload {
+  idp: string;
+}

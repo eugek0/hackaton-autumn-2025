@@ -1,6 +1,6 @@
 import { createApi } from "@reduxjs/toolkit/query/react";
 import { fetchMainBaseQuery } from "@/core/store/utils/fetchMainBaseQuery";
-import type { GetProjectsPayload, GetProjectsResponse } from "./types";
+import type { DeleteProjectsPayload, GetProjectsPayload, GetProjectsResponse } from "./types";
 import type { ProjectModalFields } from "@/components/Projects/ProjectModal/types";
 
 export const projectsApi = createApi({
@@ -21,7 +21,29 @@ export const projectsApi = createApi({
         body,
       }),
     }),
+
+    updateProject: builder.mutation<void, ProjectModalFields>({
+      query: (body) => ({
+        url: "/update-project",
+        method: "PUT",
+        body,
+      }),
+    }),
+
+    deleteProject: builder.mutation<void, DeleteProjectsPayload>({
+      query: (body) => ({
+        url: "/delete-project",
+        method: "DELETE",
+        body,
+      }),
+    }),
   }),
 });
 
-export const { useGetProjectsQuery, useInsertProjectMutation } = projectsApi;
+export const {
+  useGetProjectsQuery,
+  useInsertProjectMutation,
+  useLazyGetProjectsQuery,
+  useUpdateProjectMutation,
+  useDeleteProjectMutation,
+} = projectsApi;
