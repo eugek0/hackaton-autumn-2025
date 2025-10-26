@@ -1,5 +1,5 @@
 export interface ServicesCategoryForm {
-    name: string
+  name: string;
 }
 
 export interface GetAllServiceCategoryResponse {
