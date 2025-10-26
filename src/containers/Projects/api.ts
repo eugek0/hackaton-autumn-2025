@@ -77,6 +77,14 @@ export const projectsApi = createApi({
         body,
       }),
     }),
+
+    getExcel: builder.query<Blob, { ids: string }>({
+      query: (params) => ({
+        url: "/report",
+        params,
+        responseHandler: (response) => response.blob(),
+      }),
+    }),
   }),
 });
 
@@ -90,4 +98,5 @@ export const {
   useStatusDownMutation,
   useStatusUpMutation,
   useStatusUpdateMutation,
+  useLazyGetExcelQuery,
 } = projectsApi;
