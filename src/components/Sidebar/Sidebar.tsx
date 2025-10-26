@@ -8,11 +8,18 @@ import {
   MenuFoldOutlined,
   MenuUnfoldOutlined,
   AuditOutlined,
+  ProjectOutlined,
 } from "@ant-design/icons";
 import { useAppSelector } from "@/core/hooks";
 import { useNavigate, useLocation } from "react-router-dom";
 import styles from "./sidebar.module.scss";
-import { ANALYTICS_ROUTE, DASHBOARD_ROUTE, DIRECTORIES_ROUTE, PROFILE_ROUTE } from "@/utils/routes";
+import {
+  ANALYTICS_ROUTE,
+  DASHBOARD_ROUTE,
+  DIRECTORIES_ROUTE,
+  PROFILE_ROUTE,
+  PROJECTS_ROUTE,
+} from "@/utils/routes";
 
 const { Sider } = Layout;
 const { Text } = Typography;
@@ -35,7 +42,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ collapsed, onCollapse }) => {
     const path = location.pathname;
     if (path === "/" || path === DASHBOARD_ROUTE) return ["1"];
     if (path === ANALYTICS_ROUTE) return ["2"];
-    if (path ===PROFILE_ROUTE) return ["3"];
+    if (path === PROFILE_ROUTE) return ["3"];
     if (path === PROFILE_ROUTE) return ["4"];
     return ["1"];
   };
@@ -64,6 +71,12 @@ export const Sidebar: React.FC<SidebarProps> = ({ collapsed, onCollapse }) => {
       icon: <UserOutlined />,
       label: "Профиль",
       path: PROFILE_ROUTE,
+    },
+    {
+      key: "5",
+      icon: <ProjectOutlined />,
+      label: "Проекты",
+      path: PROJECTS_ROUTE,
     },
   ];
 

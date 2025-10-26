@@ -5,9 +5,9 @@ import { FinancialData } from "../FinancialData/FinancialData.component";
 import styles from "./styles.module.scss";
 import { REQUIRED_RULE } from "@/core/constants/form.constants";
 import { FINANCIAL_RULE } from "../FinancialData/constants";
-import { FORM_INITIAL_VALUES } from "./constants";
+import { FORM_INITIAL_VALUES, PROJECT_SELECT_PROPS } from "./constants";
 
-export const ProjectModal: FC<ProjectModalProps> = ({ form, hidden, ...props }) => {
+export const ProjectModal: FC<ProjectModalProps> = ({ options, form, hidden, ...props }) => {
   return (
     <Modal width={1200} centered {...props}>
       <Form form={form} initialValues={FORM_INITIAL_VALUES}>
@@ -31,19 +31,25 @@ export const ProjectModal: FC<ProjectModalProps> = ({ form, hidden, ...props }) 
                       name="segment_id"
                       label="Сегмент"
                     >
-                      <Select />
+                      <Select {...PROJECT_SELECT_PROPS} options={options.segments} />
                     </Form.Item>
-                    <Form.Item<ProjectModalFields> name="stage_id" label="Стадия">
+                    <Form.Item<ProjectModalFields>
+                      rules={REQUIRED_RULE}
+                      name="stage_id"
+                      label="Стадия"
+                    >
                       <Select />
                     </Form.Item>
                     <Form.Item<ProjectModalFields> name="manager" label="Менеджер">
-                      <Select />
+                      <Input />
                     </Form.Item>
-                    <Form.Item<ProjectModalFields> name="service_id" label="Сервис">
-                      <Select />
-                    </Form.Item>
+                    {
+                      // <Form.Item<ProjectModalFields> name="service_id" label="Сервис">
+                      //   <Select />
+                      // </Form.Item>
+                    }
                     <Form.Item<ProjectModalFields> name="payment_type_id" label="Тип оплаты">
-                      <Select />
+                      <Select {...PROJECT_SELECT_PROPS} options={options.payments} />
                     </Form.Item>
                     <Form.Item<ProjectModalFields>
                       name="implementation_probability"

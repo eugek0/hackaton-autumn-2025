@@ -6,6 +6,7 @@ import { MODAL_STATE } from "@/core/constants";
 import { ProjectModal } from "@/components/Projects/ProjectModal";
 import { useForm, useWatch } from "antd/es/form/Form";
 import type { ProjectModalFields } from "@/components/Projects/ProjectModal/types";
+import { useGetPaymentsQuery, useGetSegmentsQuery } from "@/containers/Directories/api";
 
 export const ProjectsListContainer: FC = () => {
   const [modal, setModal] = useState<ModalState>(MODAL_STATE);
@@ -15,6 +16,8 @@ export const ProjectsListContainer: FC = () => {
   const accepted_for_forecast = useWatch("accepted_for_forecast", form);
   const industry_solution = useWatch("industry_solution", form);
 
+  const { data: payments } = useGetPaymentsQuery();
+  const { data: segments } = useGetSegmentsQuery();
   const { data: projects, isFetching: isProjectsFetching } = useGetProjectsQuery({
     idp: undefined,
     name: undefined,
@@ -41,6 +44,10 @@ export const ProjectsListContainer: FC = () => {
     <>
       <ProjectModal
         onCancel={handleCloseModal}
+        options={{
+          segments: segments ?? [],
+          payments: payments ?? [],
+        }}
         hidden={{
           accepted_for_evaluation: !accepted_for_forecast,
           project_number: !industry_solution,

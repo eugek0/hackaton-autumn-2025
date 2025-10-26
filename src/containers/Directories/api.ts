@@ -19,7 +19,38 @@ export const directoryApi = createApi({
         body,
       }),
     }),
+
+    getSegments: builder.query<GetDirectoryResponse, void>({
+      query: () => ({
+        url: "/segment",
+      }),
+    }),
+
+    getPayments: builder.query<GetDirectoryResponse, void>({
+      query: () => ({
+        url: "/payments",
+      }),
+    }),
+
+    getRevenueStatus: builder.query<GetDirectoryResponse, void>({
+      query: () => ({
+        url: "/revenue-status",
+      }),
+    }),
+
+    getExpenseStatus: builder.query({
+      query: () => ({
+        url: "/expense-status",
+      }),
+    }),
   }),
 });
 
-export const { useGetDirectoryQuery, useCreateDirectoryRecordMutation } = directoryApi;
+export const {
+  useGetDirectoryQuery,
+  useCreateDirectoryRecordMutation,
+  useGetSegmentsQuery,
+  useGetPaymentsQuery,
+  useGetRevenueStatusQuery,
+  useGetExpenseStatusQuery,
+} = directoryApi;

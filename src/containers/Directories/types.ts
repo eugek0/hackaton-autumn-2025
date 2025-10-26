@@ -6,7 +6,9 @@ export interface ModalProps {
 export type GetDirectoryResponse = DirectoryRecord[];
 
 export interface DirectoryRecord {
+  id: string;
   name: string;
+  user_create: number;
 }
 
 export interface CreateDirectoryRecordPayload {
@@ -18,4 +20,3 @@ export interface CreateDirectoryRecordOptions {
   url: string;
   body: CreateDirectoryRecordPayload;
 }
-
