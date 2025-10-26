@@ -1,7 +1,7 @@
-import { directoryApi } from "@/components/Directories/Modals/DirectoryModal/api";
 import { servicesCategoryApi } from "@/components/Directories/Modals/ServiceCategoryModal/api";
 import { authApi } from "@/containers/Auth/api";
 import { authSlice } from "@/containers/Auth/slice";
+import { directoryApi } from "@/containers/Directories/api";
 import { projectsApi } from "@/containers/Projects/api";
 import { combineReducers } from "@reduxjs/toolkit";
 
