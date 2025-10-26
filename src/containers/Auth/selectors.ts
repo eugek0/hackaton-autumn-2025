@@ -8,3 +8,5 @@ export const isAuthenticatedSelector = createSelector(
   authSelector, 
   (state) => !!state.profile
 );
+
+export const userSelector = createSelector(authSelector, (state) => state.profile)

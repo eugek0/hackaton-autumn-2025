@@ -29,12 +29,20 @@ export const directories: DirectoryCardI[] = [
     value: "indicators",
   },
   {
-    title: "Этапов и вероятностей",
+    title: "Справочник этапов",
     value: 'stages',
   },
   {
-    title: "Справочник затрат",
-    value: "expenses"
+    title: "Справочник вероятностей",
+    value: 'probability',
+  },
+  {
+    title: "Справочник видов затрат",
+    value: "expensesTypes"
+  },
+  {
+    title: "Справочник статей затрат",
+    value: "expensesCategories"
   },
   {
     title: "Справочник статуса исчисления выручки",

@@ -3,12 +3,12 @@ export interface ServicesCategoryForm {
 }
 
 export interface GetAllServiceCategoryResponse {
-  name: string;
-  user_create: string;
+    id: string
+    name: string
+    user_create: string
 }
 
-export interface GetAllPaymentResponse {
-  name: string;
-  user_create: string;
+export interface CreateServiceCategoryPayload {
+    user_create: number;
+    name: string
 }
-
