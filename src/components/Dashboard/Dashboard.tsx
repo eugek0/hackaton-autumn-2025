@@ -1,7 +1,6 @@
-import { Chart } from 'react-google-charts';
-import { Card, Col, Row, Statistic, Badge, Spin } from 'antd';
+import { Card, Col, Row, Statistic, Badge, Spin, Flex } from 'antd';
 import {
-  LineChart, Line, PieChart, Pie, Cell,
+  LineChart, Line,
   BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer
 } from 'recharts';
 import { useMediaQuery } from 'react-responsive';
@@ -45,9 +44,9 @@ export default function Dashboard() {
 
   if (loadingAllProjects) {
     return (
-      <div className={styles.loading}>
+      <Flex align='center' justify='center' style={{height: '70vh'}} className={styles.loading}>
         <Spin size="large" />
-      </div>
+      </Flex>
     );
   }
 

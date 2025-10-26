@@ -247,10 +247,8 @@
   background: #fff;
 }
 .loading {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 400px;
+  height: 100vh;
+  // min-height: 400px;
   font-size: 1.2rem;
   color: #666;
 }

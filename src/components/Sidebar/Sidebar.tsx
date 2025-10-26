@@ -35,6 +35,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ collapsed, onCollapse }) => {
     const path = location.pathname;
     if (path === "/" || path === DASHBOARD_ROUTE) return ["1"];
     if (path === DIRECTORIES_ROUTE) return ["3"];
+    if (path === PROJECTS_ROUTE) return ["5"];
     return ["1"];
   };
 
