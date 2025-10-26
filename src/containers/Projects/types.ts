@@ -3,7 +3,9 @@ import type { Month, Notification } from "@/core/types";
 
 export interface Project {
   idp: string;
+  ids: string;
   name: string;
+  inn: string;
   organization_name: string;
   description: Nullable<string>;
   segment_id: string;

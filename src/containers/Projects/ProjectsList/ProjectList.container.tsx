@@ -1,6 +1,6 @@
 import { useState, type FC } from "react";
 import { ProjectList } from "@/components/Projects/ProjectsList";
-import { useGetProjectsQuery } from "../api";
+import { useGetProjectsQuery, useInsertProjectMutation } from "../api";
 import type { ModalState } from "@/core/types";
 import { MODAL_STATE } from "@/core/constants";
 import { ProjectModal } from "@/components/Projects/ProjectModal";
@@ -23,15 +23,22 @@ export const ProjectsListContainer: FC = () => {
   const { data: stages } = useGetStagesQuery();
   const { data: payments } = useGetPaymentsQuery();
   const { data: segments } = useGetSegmentsQuery();
-  const { data: projects, isFetching: isProjectsFetching } = useGetProjectsQuery({
+  const {
+    data: projects,
+    isFetching: isProjectsFetching,
+    refetch,
+  } = useGetProjectsQuery({
     idp: undefined,
     name: undefined,
   });
 
+  const [insertProject] = useInsertProjectMutation();
+
   const handleFinish = async () => {
     const values = await form.validateFields();
 
-    console.log(values);
+    await insertProject(values);
+    refetch();
   };
 
   const handleCloseModal = () => {
