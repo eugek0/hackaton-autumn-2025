@@ -127,14 +127,14 @@ export const Sidebar: React.FC<SidebarProps> = ({ collapsed, onCollapse }) => {
               ),
             }))}
           />
-        </div>
-        <div className={styles.collapseButtonContainer}>
-          <Button
-            type="text"
-            icon={collapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}
-            onClick={toggleSidebar}
-            className={styles.collapseButton}
-          />
+          <div className={styles.collapseButtonContainer}>
+            <Button
+              type="text"
+              icon={collapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}
+              onClick={toggleSidebar}
+              className={styles.collapseButton}
+            />
+          </div>
         </div>
       </Sider>
     </div>
