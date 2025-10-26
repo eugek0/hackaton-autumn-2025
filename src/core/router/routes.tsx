@@ -49,7 +49,7 @@ export const authRoutes: RouteObject[] = [
     path: "/",
     element: (
       <Layout>
-        23232
+        <Dashboard />
       </Layout>
     ),
   },
@@ -57,7 +57,7 @@ export const authRoutes: RouteObject[] = [
     path: DASHBOARD_ROUTE,
     element: (
       <Layout>
-        2
+        <Dashboard />
       </Layout>
     ),
   },
@@ -71,14 +71,14 @@ export const authRoutes: RouteObject[] = [
   },
   {
     path: PROFILE_ROUTE,
-    element: (
-      <Layout>
-        fff
-      </Layout>
-    ),
+    element: <Layout>fff</Layout>,
   },
   {
     path: PROJECTS_ROUTE,
-    element: <Layout><Projects /></Layout>,
+    element: (
+      <Layout>
+        <Projects />
+      </Layout>
+    ),
   },
 ];
