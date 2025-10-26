@@ -1,4 +1,4 @@
-import { Button, Flex, Form, Input, Typography } from "antd";
+import { Button, Flex, Form, Input, InputNumber, Typography } from "antd";
 import type { FC } from "react";
 import styles from "./styles.module.scss";
 import type { VerifyEmailComponentProps } from "./types";
@@ -6,10 +6,19 @@ import type VerifyEmailFormI from "@/containers/Auth/VerifyEmail/types";
 import AuthLeftPanel from "../AuthLeftPanel";
 import Layout from "@/components/Layout/Layout";
 
-const VerifyEmailComponent: FC<VerifyEmailComponentProps> = ({ form, handleVerifyEmail, isLoading }) => {
+const VerifyEmailComponent: FC<VerifyEmailComponentProps> = ({
+  form,
+  handleVerifyEmail,
+  isLoading,
+}) => {
   return (
     <Layout>
-      <Flex className={styles['container']} align="center" justify="center" style={{ height: "100%" }}>
+      <Flex
+        className={styles["container"]}
+        align="center"
+        justify="center"
+        style={{ height: "100%" }}
+      >
         <AuthLeftPanel />
         <Form className={styles.form} form={form}>
           <Typography.Title style={{ textAlign: "center" }} level={3}>
@@ -17,11 +26,11 @@ const VerifyEmailComponent: FC<VerifyEmailComponentProps> = ({ form, handleVerif
           </Typography.Title>
           <Form.Item<VerifyEmailFormI> name="code">
             <Flex align="center" justify="center">
-              <Input.OTP />
+              <InputNumber controls={false} />
             </Flex>
           </Form.Item>
           <Button loading={isLoading} onClick={handleVerifyEmail} type="primary">
-            Отправить письмо
+            Отправить код
           </Button>
           <Flex justify="center" align="center"></Flex>
         </Form>

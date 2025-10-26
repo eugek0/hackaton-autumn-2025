@@ -16,7 +16,7 @@ const VerifyEmailContainer = () => {
     const values = form.getFieldsValue();
 
     if (params.activationLink) {
-      await verifyEmail({ code: values.code, activated_link: params.activationLink }).unwrap();
+      await verifyEmail({ code: String(values.code), activated_link: params.activationLink }).unwrap();
       getProfile()
     }
   };
