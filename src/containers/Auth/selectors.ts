@@ -1,10 +1,10 @@
 // src/containers/Auth/selectors.ts
-import type { RootState } from "@/core/types";
+import type { RootState } from "@/core/store/store";
 import { createSelector } from "@reduxjs/toolkit";
 
-export const authSelector = (state: RootState) => state.authSlice;
+export const authSelector = (state: RootState) => state.auth;
 
 export const isAuthenticatedSelector = createSelector(
-  authSelector, 
+  authSelector,
   (state) => !!state.profile
 );

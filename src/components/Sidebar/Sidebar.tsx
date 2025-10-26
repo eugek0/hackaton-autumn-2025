@@ -14,7 +14,7 @@ interface SidebarProps {
 }
 
 export const Sidebar: React.FC<SidebarProps> = ({ collapsed, onCollapse }) => {
-  const profile = useAppSelector(state => state.authSlice.profile);
+  const profile = useAppSelector(state => state.auth.profile);
   const navigate = useNavigate();
   const location = useLocation();
 

@@ -1,3 +1,4 @@
+// src/router/routes.tsx
 import { Projects } from "@/components/Projects";
 import LoginContainer from "@/containers/Auth/Login/Login.container";
 import RegistrationContainer from "@/containers/Auth/registration/Registration.container";
@@ -5,6 +6,7 @@ import ResetPasswordContainer from "@/containers/Auth/ResetPassword/ResetPasswor
 import SendResetPasswordContainer from "@/containers/Auth/SendResetPassword/SendResetPassword.container";
 import VerifyEmailContainer from "@/containers/Auth/VerifyEmail/VerifyEmail.container";
 import Layout from "@/components/Layout/Layout";
+import Dashboard from "@/components/Dashboard/Dashboard";
 import {
   LOGIN_ROUTE,
   PROJECTS_ROUTE,
@@ -14,11 +16,6 @@ import {
   VERIFY_EMAIL_ROUTE,
 } from "@/utils/routes";
 import type { RouteObject } from "react-router-dom";
-
-
-const DashboardPage = () => <div>Дашборд</div>;
-const AnalyticsPage = () => <div>Аналитика</div>;
-const ProfilePage = () => <div>Профиль</div>;
 
 export const unAuthRoutes: RouteObject[] = [
   {
@@ -46,42 +43,22 @@ export const unAuthRoutes: RouteObject[] = [
 export const authRoutes: RouteObject[] = [
   {
     path: "/",
-    element: (
-      <Layout>
-        <DashboardPage />
-      </Layout>
-    ),
+    element: <Layout><Dashboard /></Layout>,
   },
   {
     path: "/dashboard",
-    element: (
-      <Layout>
-        <DashboardPage />
-      </Layout>
-    ),
+    element: <Layout><Dashboard /></Layout>,
   },
   {
     path: "/analytics",
-    element: (
-      <Layout>
-        <AnalyticsPage />
-      </Layout>
-    ),
+    element: <Layout><div>Аналитика</div></Layout>,
   },
   {
     path: "/profile",
-    element: (
-      <Layout>
-        <ProfilePage />
-      </Layout>
-    ),
+    element: <Layout><div>Профиль</div></Layout>,
   },
   {
     path: PROJECTS_ROUTE,
-    element: (
-      <Layout>
-        <Projects />
-      </Layout>
-    ),
+    element: <Layout><Projects /></Layout>,
   },
 ];

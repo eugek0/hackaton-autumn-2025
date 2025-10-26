@@ -8,15 +8,15 @@ import "@/core/styles/normalize.scss";
 
 const RouterWrapper = () => {
   const isAuth = useAppSelector(isAuthenticatedSelector);
-  const authState = useAppSelector(state => state.authSlice);
+  const authState = useAppSelector(state => state.auth); // ✅ было state.authSlice
 
   console.log('=== ROUTER DEBUG ===');
   console.log('Is authenticated:', isAuth);
-  console.log('Profile:', authState.profile);
+  console.log('Profile:', authState?.profile);
   console.log('==================');
 
-  // Если состояние еще загружается, показываем заглушку
-  if (authState.isProfileFetching) {
+  // ✅ безопасная проверка
+  if (authState?.isProfileFetching) {
     return <div>Загрузка...</div>;
   }
 
