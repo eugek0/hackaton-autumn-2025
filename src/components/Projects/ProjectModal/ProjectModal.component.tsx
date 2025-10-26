@@ -143,7 +143,6 @@ export const ProjectModal: FC<ProjectModalProps> = ({ options, form, hidden, ...
                     >
                       <Input />
                     </Form.Item>
-                    {/** TODO: Не понятно что за хуйня */}
                     <Form.Item<ProjectModalFields> name="system_comment" label="Комментарий">
                       <Input />
                     </Form.Item>

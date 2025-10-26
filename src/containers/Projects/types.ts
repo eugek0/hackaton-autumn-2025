@@ -58,3 +58,37 @@ export interface GetProjectsResponse extends Notification {
 export interface DeleteProjectsPayload {
   idp: string;
 }
+
+export interface GetStatusesPayload {
+  ids: string;
+}
+
+export interface GetStatusesResponse extends Notification {
+  result: ProjectStatus[];
+}
+
+export interface ProjectStatus {
+  current_status: string;
+  done_in_period: string;
+  idp: string;
+  ids: string;
+  implementation_probability: Nullable<string>;
+  plans_next_period: string;
+  system_comment: Nullable<string>;
+
+  project_finances_cost: ProjectFinancesYears;
+  organization_name: string;
+  project_finances_revenue: ProjectFinancesYears;
+  segment_id: string;
+  name: string;
+  inn: string;
+}
+
+export interface StatusUpPayload {
+  ids: string;
+}
+
+export interface StatusDownPayload {
+  idp_delete: string;
+  ids: string;
+}

@@ -141,7 +141,7 @@ export const FinancialData: FC<FinancialDataProps> = ({
               )}
             </Flex>
             {FINANCIAL_DATA_MONTHS.map((month) => (
-              <Flex gap={5} align="center">
+              <Flex gap={5} align="center" key={month.eng}>
                 <Text className={styles["label"]}>{month.rus}</Text>
                 <InputNumber
                   onChange={(value) => handleChangeMonthInput(month.eng, "sum", value)}

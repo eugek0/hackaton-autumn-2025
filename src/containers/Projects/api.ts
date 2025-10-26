@@ -1,6 +1,14 @@
 import { createApi } from "@reduxjs/toolkit/query/react";
 import { fetchMainBaseQuery } from "@/core/store/utils/fetchMainBaseQuery";
-import type { DeleteProjectsPayload, GetProjectsPayload, GetProjectsResponse } from "./types";
+import type {
+  DeleteProjectsPayload,
+  GetProjectsPayload,
+  GetProjectsResponse,
+  GetStatusesPayload,
+  GetStatusesResponse,
+  StatusDownPayload,
+  StatusUpPayload,
+} from "./types";
 import type { ProjectModalFields } from "@/components/Projects/ProjectModal/types";
 
 export const projectsApi = createApi({
@@ -37,6 +45,38 @@ export const projectsApi = createApi({
         body,
       }),
     }),
+
+    getStatuses: builder.query<GetStatusesResponse, GetStatusesPayload>({
+      query: (params) => ({
+        url: "/status-list",
+        params,
+      }),
+    }),
+
+    statusDown: builder.mutation<void, StatusDownPayload>({
+      query: (body) => ({
+        url: "/status-down",
+        method: "DELETE",
+        body,
+      }),
+    }),
+
+    statusUp: builder.mutation<void, StatusUpPayload>({
+      query: (body) => ({
+        url: "/status-up",
+        method: "POST",
+        body,
+      }),
+    }),
+
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    statusUpdate: builder.mutation<any, any>({
+      query: (body) => ({
+        url: "/status-update",
+        method: "PUT",
+        body,
+      }),
+    }),
   }),
 });
 
@@ -46,4 +86,8 @@ export const {
   useLazyGetProjectsQuery,
   useUpdateProjectMutation,
   useDeleteProjectMutation,
+  useGetStatusesQuery,
+  useStatusDownMutation,
+  useStatusUpMutation,
+  useStatusUpdateMutation,
 } = projectsApi;
