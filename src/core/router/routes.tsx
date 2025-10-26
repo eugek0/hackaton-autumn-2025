@@ -55,7 +55,7 @@ export const authRoutes: RouteObject[] = [
     path: DASHBOARD_ROUTE,
     element: (
       <Layout>
-        3434
+        2
       </Layout>
     ),
   },

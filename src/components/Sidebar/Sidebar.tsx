@@ -42,19 +42,30 @@ export const Sidebar: React.FC<SidebarProps> = ({ collapsed, onCollapse }) => {
     {
       key: "1",
       icon: <DashboardOutlined />,
-      label: "Дашборд",
+      label: (
+        <span className={styles.menuItemText}>
+          Дашборд
+        </span>
+      ),
       path: DASHBOARD_ROUTE,
-    },
-    {
+    },{
       key: "3",
       icon: <AuditOutlined />,
-      label: "Справочники",
+      label: (
+        <span className={styles.menuItemText}>
+          Справочники
+        </span>
+      ),
       path: DIRECTORIES_ROUTE,
-    },
+    }, 
     {
       key: "4",
       icon: <UserOutlined />,
-      label: "Профиль",
+      label: (
+        <span className={styles.menuItemText}>
+          Профиль
+        </span>
+      ),
       path: PROFILE_ROUTE,
     },
   ];
