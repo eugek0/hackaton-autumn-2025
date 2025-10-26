@@ -8,6 +8,7 @@ export const ProjectList: FC<ProjectsListProps> = ({
   onAddClick,
   onEditClick,
   onDeleteClick,
+  handleOpenGannt,
   projects,
   ...props
 }) => {
@@ -24,6 +25,7 @@ export const ProjectList: FC<ProjectsListProps> = ({
               onDeleteClick={onDeleteClick}
               onEditClick={onEditClick}
               project={project}
+              handleOpenGannt={handleOpenGannt}
             />
           </List.Item>
         )}

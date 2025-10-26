@@ -18,10 +18,30 @@ const formatNumber = (num: number) => {
   return num.toString();
 };
 
+// Функция для преобразования monthly_revenue в данные для LineChart
+const transformMonthlyRevenue = (monthlyRevenue: any) => {
+  if (!monthlyRevenue) return [];
+  
+  return Object.entries(monthlyRevenue).map(([month, revenue]) => ({
+    month: month.charAt(0).toUpperCase() + month.slice(1),
+    revenue: revenue
+  }));
+};
+
+// Функция для преобразования yearly_revenue в данные для LineChart
+const transformYearlyRevenue = (yearlyRevenue: any) => {
+  if (!yearlyRevenue) return [];
+  
+  return Object.entries(yearlyRevenue).map(([year, revenue]) => ({
+    year: year,
+    revenue: revenue
+  }));
+};
+
 export default function Dashboard() {
   const isMobile = useMediaQuery({ maxWidth: 576 });
 
-  const { data: allProjects = [], isLoading: loadingAllProjects } = useGetAllProjectsQuery();
+  const { data: allProjects, isLoading: loadingAllProjects } = useGetAllProjectsQuery();
 
   if (loadingAllProjects) {
     return (
@@ -31,165 +51,90 @@ export default function Dashboard() {
     );
   }
 
-  // Адаптация данных для PieChart
-  // const stageChartData = stages.map((s: any) => ({
-  //   name: s.name,
-  //   value: s.value,
-  //   color: s.color || '#7700FF',
-  // }));
-
-  // // Форматирование Gantt
-  // const ganttData = [
-  //   ['Task ID', 'Task Name', 'Start Date', 'End Date', 'Duration', 'Percent Complete', 'Dependencies'],
-  //   ...ganttRaw.map((task: any) => [
-  //     task.id,
-  //     task.name,
-  //     new Date(task.start),
-  //     new Date(task.end),
-  //     0,
-  //     task.percent,
-  //     task.dependencies || null,
-  //   ]),
-  // ];
+  // Преобразуем данные для графиков
+  const monthlyRevenueData = transformMonthlyRevenue(allProjects?.monthly_revenue);
+  const yearlyRevenueData = transformYearlyRevenue(allProjects?.yearly_revenue);
 
   return (
-    // <div className={styles.dashboardContent}>
-    //   {/* МЕТРИКИ */}
-    //   <Row gutter={[16, 16]} className={styles.metrics}>
-    //     <Col xs={24} sm={12} lg={6}>
-    //       <Card className={styles.metricCard}>
-    //         <Statistic 
-    //           title="Всего проектов" 
-    //           value={allProjects.length} // ← ИСПОЛЬЗУЕМ ДАННЫЕ ИЗ НОВОГО ЗАПРОСА
-    //           valueStyle={{ color: '#7700FF' }} 
-    //         />
-    //       </Card>
-    //     </Col>
-    //     <Col xs={24} sm={12} lg={6}>
-    //       <Card className={styles.metricCard}>
-    //         <Statistic title="Общая выручка" value={formatNumber(metrics.totalRevenue)} prefix="₽" valueStyle={{ color: '#10B981' }} />
-    //       </Card>
-    //     </Col>
-    //     <Col xs={24} sm={12} lg={6}>
-    //       <Card className={styles.metricCard}>
-    //         <Statistic title="Выручка с вероятностью" value={formatNumber(metrics.revenueWithProbability)} prefix="₽" valueStyle={{ color: '#F59E0B' }} />
-    //       </Card>
-    //     </Col>
-    //     <Col xs={24} sm={12} lg={6}>
-    //       <Card className={styles.metricCard}>
-    //         <Statistic title="Проектов в работе" value={metrics.activeProjects} valueStyle={{ color: '#3B82F6' }} />
-    //       </Card>
-    //     </Col>
-    //   </Row>
+     <div className={styles.dashboardContent}>
+       {/* МЕТРИКИ */}
+       <Row gutter={[16, 16]} className={styles.metrics}>
+         <Col xs={24} sm={12} lg={6}>
+           <Card className={styles.metricCard}>
+             <Statistic 
+               title="Всего проектов" 
+               value={allProjects?.count_projects}
+               valueStyle={{ color: '#7700FF' }} 
+             />
+           </Card>
+         </Col>
+         <Col xs={24} sm={12} lg={6}>
+           <Card className={styles.metricCard}>
+             <Statistic 
+               title="Общая выручка" 
+               value={formatNumber(allProjects?.total_revenue ?? 0)} 
+               prefix="₽" 
+               valueStyle={{ color: '#10B981' }} 
+             />
+           </Card>
+         </Col>
+         <Col xs={24} sm={12} lg={6}>
+           <Card className={styles.metricCard}>
+             <Statistic 
+               title="Проектов в работе" 
+               value={allProjects?.count_in_job} 
+               valueStyle={{ color: '#3B82F6' }} 
+             />
+           </Card>
+         </Col>
+       </Row>
 
-    //   {/* ГРАФИКИ */}
-    //   <Row gutter={[16, 16]} className={styles.charts}>
+       {/* ГРАФИКИ */}
+       <Row gutter={[16, 16]} className={styles.charts}>
+         {/* Выручка по месяцам */}
+         {monthlyRevenueData.length > 0 && (
+           <Col xs={24} lg={8}>
+             <Card title="Выручка по месяцам" className={styles.chartCard}>
+               <ResponsiveContainer width="100%" height={isMobile ? 280 : 240}>
+                 <LineChart 
+                   data={monthlyRevenueData} 
+                   margin={{ top: 10, right: 10, left: 10, bottom: 10 }}
+                 >
+                   <XAxis dataKey="month" tick={{ fontSize: isMobile ? 10 : 12 }} />
+                   <YAxis tickFormatter={(v) => `${formatNumber(v)}`} tick={{ fontSize: isMobile ? 10 : 12 }} />
+                   <Tooltip formatter={(v: number) => `${v.toLocaleString()} ₽`} />
+                   <Line 
+                     type="monotone" 
+                     dataKey="revenue" 
+                     stroke="#7700FF" 
+                     strokeWidth={3} 
+                     dot={{ r: 4 }} 
+                   />
+                 </LineChart>
+               </ResponsiveContainer>
+             </Card>
+           </Col>
+         )}
 
-    //     {/* По этапам */}
-    //     <Col xs={24} lg={8}>
-    //       <Card title="По этапам" className={styles.chartCard}>
-    //         <ResponsiveContainer width="100%" height={isMobile ? 280 : 240}>
-    //           {isMobile ? (
-    //             <BarChart data={stageChartData} margin={{ top: 10, right: 10, left: 10, bottom: 40 }}>
-    //               <XAxis dataKey="name" angle={-45} textAnchor="end" height={60} tick={{ fontSize: 10 }} />
-    //               <YAxis tick={{ fontSize: 10 }} />
-    //               <Tooltip />
-    //               <Bar dataKey="value" fill="#7700FF" />
-    //             </BarChart>
-    //           ) : (
-    //             <PieChart>
-    //               <Pie data={stageChartData} cx="50%" cy="50%" innerRadius={60} outerRadius={90} dataKey="value">
-    //                 {stageChartData.map((entry, index) => (
-    //                   <Cell key={`cell-${index}`} fill={entry.color} />
-    //                 ))}
-    //               </Pie>
-    //               <Tooltip />
-    //             </PieChart>
-    //           )}
-    //         </ResponsiveContainer>
-    //       </Card>
-    //     </Col>
-
-    //     {/* Выручка по месяцам */}
-    //     <Col xs={24} lg={8}>
-    //       <Card title="Выручка по месяцам" className={styles.chartCard}>
-    //         <ResponsiveContainer width="100%" height={isMobile ? 280 : 240}>
-    //           <LineChart data={revenue} margin={{ top: 10, right: 10, left: 10, bottom: 10 }}>
-    //             <XAxis dataKey="month" tick={{ fontSize: isMobile ? 10 : 12 }} />
-    //             <YAxis tickFormatter={(v) => `${v / 1_000_000}M`} tick={{ fontSize: isMobile ? 10 : 12 }} />
-    //             <Tooltip formatter={(v: number) => `${v.toLocaleString()} ₽`} />
-    //             <Line type="monotone" dataKey="revenue" stroke="#7700FF" strokeWidth={3} dot={{ r: 4 }} />
-    //           </LineChart>
-    //         </ResponsiveContainer>
-    //       </Card>
-    //     </Col>
-
-    //     {/* Топ-менеджеры */}
-    //     <Col xs={24} lg={8}>
-    //       <Card title="Топ-менеджеры" className={styles.chartCard}>
-    //         <ResponsiveContainer width="100%" height={isMobile ? 280 : 240}>
-    //           <BarChart data={managers} margin={{ top: 10, right: 10, left: 10, bottom: 30 }}>
-    //             <XAxis dataKey="name" angle={isMobile ? -45 : 0} textAnchor={isMobile ? "end" : "middle"} height={isMobile ? 60 : 40} tick={{ fontSize: isMobile ? 10 : 12 }} />
-    //             <YAxis tick={{ fontSize: isMobile ? 10 : 12 }} />
-    //             <Tooltip />
-    //             <Bar dataKey="projects" fill="#7700FF" />
-    //           </BarChart>
-    //         </ResponsiveContainer>
-    //       </Card>
-    //     </Col>
-    //   </Row>
-
-    //   {/* Последние изменения */}
-    //   <Card title="Последние изменения" className={styles.changesCard}>
-    //     <div className={styles.changesList}>
-    //       {changes.map(change => (
-    //         <div key={change.id} className={styles.changeItem}>
-    //           <Badge
-    //             status={
-    //               change.type === 'new' ? 'success' :
-    //               change.type === 'removed' ? 'error' :
-    //               change.type === 'stage' ? 'processing' : 'warning'
-    //             }
-    //             text={
-    //               change.type === 'new' ? `Новый: ${change.project}` :
-    //               change.type === 'removed' ? `Снят: ${change.project}` :
-    //               change.type === 'stage' ? `${change.project}: ${change.from} → ${change.to}` :
-    //               `${change.project}: ${change.change}`
-    //             }
-    //           />
-    //         </div>
-    //       ))}
-    //     </div>
-    //   </Card>
-
-    //   {/* ГАНТА */}
-    //   <Card title="Диаграмма Ганта проектов" className={styles.ganttCard}>
-    //     <div className={styles.ganttWrapper}>
-    //       {loadingGantt ? <Spin /> : (
-    //         <Chart
-    //           chartType="Gantt"
-    //           width="100%"
-    //           height={isMobile ? "220px" : "280px"}
-    //           data={ganttData}
-    //           options={{
-    //             gantt: {
-    //               trackHeight: isMobile ? 32 : 42,
-    //               barHeight: isMobile ? 26 : 34,
-    //               barCornerRadius: 6,
-    //               criticalPathEnabled: true,
-    //               criticalPathStyle: { stroke: '#EF4444', strokeWidth: 3 },
-    //               arrow: { color: '#7700FF', width: 2 },
-    //               labelStyle: { fontSize: isMobile ? 9 : 11 },
-    //               innerGridTrack: { fill: '#f9f9fb' },
-    //               innerGridDarkTrack: { fill: '#f1f1f1' },
-    //             },
-    //           }}
-    //         />
-    //       )}
-    //     </div>
-    //   </Card>
-
-    // </div>
-    <div>4343</div>
+         {/* Выручка по годам */}
+         {yearlyRevenueData.length > 0 && (
+           <Col xs={24} lg={8}>
+             <Card title="Выручка по годам" className={styles.chartCard}>
+               <ResponsiveContainer width="100%" height={isMobile ? 280 : 240}>
+                 <BarChart 
+                   data={yearlyRevenueData} 
+                   margin={{ top: 10, right: 10, left: 10, bottom: 10 }}
+                 >
+                   <XAxis dataKey="year" tick={{ fontSize: isMobile ? 10 : 12 }} />
+                   <YAxis tickFormatter={(v) => `${formatNumber(v)}`} tick={{ fontSize: isMobile ? 10 : 12 }} />
+                   <Tooltip formatter={(v: number) => `${v.toLocaleString()} ₽`} />
+                   <Bar dataKey="revenue" fill="#10B981" />
+                 </BarChart>
+               </ResponsiveContainer>
+             </Card>
+           </Col>
+         )}
+       </Row>
+     </div>
   );
 }

@@ -12,7 +12,7 @@ import {
 import { useAppSelector } from "@/core/hooks";
 import { useNavigate, useLocation } from "react-router-dom";
 import styles from "./sidebar.module.scss";
-import { DASHBOARD_ROUTE, DIRECTORIES_ROUTE } from "@/utils/routes";
+import { DASHBOARD_ROUTE, DIRECTORIES_ROUTE, PROJECTS_ROUTE } from "@/utils/routes";
 
 const { Sider } = Layout;
 const { Text } = Typography;
@@ -51,6 +51,12 @@ export const Sidebar: React.FC<SidebarProps> = ({ collapsed, onCollapse }) => {
       label: <span className={styles.menuItemText}>Справочники</span>,
       path: DIRECTORIES_ROUTE,
     },
+    {
+      key: "5",
+      icon: <ProjectOutlined/>,
+      label: <span className={styles.menuItemText}>Проекты</span>,
+      path: PROJECTS_ROUTE,
+    }
   ];
 
   const handleMenuClick = ({ key }: { key: string }) => {

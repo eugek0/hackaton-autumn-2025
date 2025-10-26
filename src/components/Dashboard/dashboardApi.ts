@@ -25,11 +25,13 @@ export interface GanttTask {
 }
 
 export interface ProjectData {
-  id: string;
-  name: string;
-  stage: string;
-  manager: string;
-  revenue: number;
+  circle_diag: Record<string, number>
+  count_in_job: number
+  count_projects: number
+  // ganta_diag: Record<string, number>
+  monthly_revenue: Record<string, number>
+  total_revenue: number
+  yearly_revenue: Record<string, number>
 }
 
 export const dashboardApi = createApi({
@@ -37,12 +39,19 @@ export const dashboardApi = createApi({
   baseQuery: fetchMainBaseQuery('', 'projects'),
   tagTypes: ['Dashboard'],
   endpoints: (builder) => ({
-    getAllProjects: builder.query<ProjectData[], void>({
+    getAllProjects: builder.query<ProjectData, void>({
       query: () => 'get-analit-param',
+    }),
+     getGantaData: builder.query<any, {idp: string}>({
+      query: (params) => ({
+        url: 'get-ganta-data',
+        params
+      }),
     }),
   }),
 });
 
 export const {
   useGetAllProjectsQuery,
+  useLazyGetGantaDataQuery,
 } = dashboardApi;
