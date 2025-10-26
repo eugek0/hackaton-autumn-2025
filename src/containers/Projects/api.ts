@@ -4,11 +4,11 @@ import type { GetProjectsPayload, GetProjectsResponse } from "./types";
 
 export const projectsApi = createApi({
   reducerPath: "projectsApi",
-  baseQuery: fetchMainBaseQuery("/"),
+  baseQuery: fetchMainBaseQuery("", "projects"),
   endpoints: (builder) => ({
     getProjects: builder.query<GetProjectsResponse, GetProjectsPayload>({
       query: (params) => ({
-        url: "project-list",
+        url: "/project-list",
         params,
       }),
     }),

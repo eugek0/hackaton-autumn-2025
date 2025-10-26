@@ -6,6 +6,9 @@ import {
 } from "@reduxjs/toolkit/query/react";
 import { AUTH_BASE_URL } from "@/core/constants";
 import { isNotification } from "@/core/typeguards";
+import type { RefreshResponse } from "@/containers/Auth/types";
+import type { BackendService } from "@/core/types/api.types";
+import { BACKEND_SERVICES_DICT } from "@/core/constants/backend.constants";
 
 const baseQuery = fetchBaseQuery({
   prepareHeaders: (headers) => {
@@ -20,16 +23,19 @@ const baseQuery = fetchBaseQuery({
 });
 
 export const fetchMainBaseQuery =
-  (basePath: string): BaseQueryFn<string | FetchArgs, unknown, FetchBaseQueryError> =>
+  (
+    basePath: string,
+    service: BackendService
+  ): BaseQueryFn<string | FetchArgs, unknown, FetchBaseQueryError> =>
   async (args, api, extraOptions) => {
+    const base = BACKEND_SERVICES_DICT[service];
+
     const updatedArgs: string | FetchArgs =
       typeof args === "string"
-        ? `${AUTH_BASE_URL}${basePath}${args.startsWith("/") ? args : `/${args}`}`
+        ? `${base}${basePath}${args.startsWith("/") ? args : `/${args}`}`
         : {
             ...args,
-            url: `${AUTH_BASE_URL}${basePath}${
-              args.url.startsWith("/") ? args.url : `/${args.url}`
-            }`,
+            url: `${base}${basePath}${args.url.startsWith("/") ? args.url : `/${args.url}`}`,
           };
 
     let result = await baseQuery(updatedArgs, api, extraOptions);
@@ -37,6 +43,9 @@ export const fetchMainBaseQuery =
     if (result.error && result.error.status === 401) {
       const refreshResponse = await baseQuery(`${AUTH_BASE_URL}/auth/refresh`, api, extraOptions);
       if (!refreshResponse.error) {
+        const data = refreshResponse.data as RefreshResponse;
+        localStorage.setItem("refreshToken", data.refresh_token);
+        localStorage.setItem("accessToken", data.access_token);
         result = await baseQuery(updatedArgs, api, extraOptions);
       }
     }

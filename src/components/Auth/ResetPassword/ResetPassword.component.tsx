@@ -7,7 +7,7 @@ import type { ResetPasswordFormI } from "@/containers/Auth/ResetPassword/types";
 import AuthLeftPanel from "../AuthLeftPanel";
 import Layout from "@/components/Layout/Layout";
 
-const ResetPasswordComponent: FC<ResetPasswordProps> = ({ form, handleResetPassword }) => {
+const ResetPasswordComponent: FC<ResetPasswordProps> = ({ form, handleResetPassword, isLoading }) => {
   return (
     <Layout>
       <Flex className={styles['container']} align="center" justify="center" style={{ height: "100%" }}>
@@ -22,7 +22,7 @@ const ResetPasswordComponent: FC<ResetPasswordProps> = ({ form, handleResetPassw
           <Form.Item<ResetPasswordFormI> name="confirmPassword">
             <FloatingLabelInput label="Подтверждение пароля" type="password" />
           </Form.Item>
-          <Button onClick={handleResetPassword} type="primary">Сменить</Button>
+          <Button loading={isLoading} onClick={handleResetPassword} type="primary">Сменить</Button>
         </Form>
       </Flex>
     </Layout>

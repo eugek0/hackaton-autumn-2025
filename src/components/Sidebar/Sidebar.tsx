@@ -1,9 +1,18 @@
-import React from 'react';
-import { Layout, Menu, Avatar, Typography, Space, Button, Tooltip } from 'antd';
-import { UserOutlined, MailOutlined, DashboardOutlined, TeamOutlined, MenuFoldOutlined, MenuUnfoldOutlined } from '@ant-design/icons';
-import { useAppSelector } from '@/core/hooks';
-import { useNavigate, useLocation } from 'react-router-dom';
-import styles from './sidebar.module.scss';
+import React from "react";
+import { Layout, Menu, Avatar, Typography, Space, Button, Tooltip } from "antd";
+import {
+  UserOutlined,
+  MailOutlined,
+  DashboardOutlined,
+  TeamOutlined,
+  MenuFoldOutlined,
+  MenuUnfoldOutlined,
+  AuditOutlined,
+} from "@ant-design/icons";
+import { useAppSelector } from "@/core/hooks";
+import { useNavigate, useLocation } from "react-router-dom";
+import styles from "./sidebar.module.scss";
+import { ANALYTICS_ROUTE, DASHBOARD_ROUTE, DIRECTORIES_ROUTE, PROFILE_ROUTE } from "@/utils/routes";
 
 const { Sider } = Layout;
 const { Text } = Typography;
@@ -24,16 +33,16 @@ export const Sidebar: React.FC<SidebarProps> = ({ collapsed, onCollapse }) => {
 
   const getSelectedKey = () => {
     const path = location.pathname;
-    if (path === '/' || path === '/dashboard') return ['1'];
-    if (path === '/analytics') return ['2'];
-    if (path === '/profile') return ['3'];
-    if (path === '/projects') return ['4'];
-    return ['1'];
+    if (path === "/" || path === DASHBOARD_ROUTE) return ["1"];
+    if (path === ANALYTICS_ROUTE) return ["2"];
+    if (path ===PROFILE_ROUTE) return ["3"];
+    if (path === PROFILE_ROUTE) return ["4"];
+    return ["1"];
   };
 
   const menuItems = [
     {
-      key: '1',
+      key: "1",
       icon: <DashboardOutlined />,
       label: (
         <span className={styles.menuItemText}>
@@ -43,7 +52,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ collapsed, onCollapse }) => {
       path: '/dashboard',
     },
     {
-      key: '2',
+      key: "2",
       icon: <TeamOutlined />,
       label: (
         <span className={styles.menuItemText}>
@@ -53,7 +62,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ collapsed, onCollapse }) => {
       path: '/analytics',
     },  
     {
-      key: '3',
+      key: "4",
       icon: <UserOutlined />,
       label: (
         <span className={styles.menuItemText}>
@@ -65,7 +74,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ collapsed, onCollapse }) => {
   ];
 
   const handleMenuClick = ({ key }: { key: string }) => {
-    const item = menuItems.find(menuItem => menuItem.key === key);
+    const item = menuItems.find((menuItem) => menuItem.key === key);
     if (item) {
       navigate(item.path);
     }
@@ -73,9 +82,9 @@ export const Sidebar: React.FC<SidebarProps> = ({ collapsed, onCollapse }) => {
 
   return (
     <div className={styles.sidebarWrapper}>
-      <Sider 
+      <Sider
         collapsible={false}
-        collapsed={collapsed} 
+        collapsed={collapsed}
         theme="light"
         width={250}
         collapsedWidth={80}
@@ -84,26 +93,26 @@ export const Sidebar: React.FC<SidebarProps> = ({ collapsed, onCollapse }) => {
       >
         <div className={styles.sidebarTop}>
           <div className={styles.userInfo}>
-            <Space direction={collapsed ? 'vertical' : 'horizontal'} size="small" align="center">
+            <Space direction={collapsed ? "vertical" : "horizontal"} size="small" align="center">
               {collapsed && profile ? (
-                <Tooltip 
+                <Tooltip
                   title={
                     <div>
-                      <div><strong>{profile.name} {profile.lastname}</strong></div>
+                      <div>
+                        <strong>
+                          {profile.name} {profile.lastname}
+                        </strong>
+                      </div>
                       <div>{profile.email}</div>
                     </div>
-                  } 
+                  }
                   placement="right"
                 >
-                  <Avatar 
-                    size="default" 
-                    icon={<UserOutlined />}
-                    className={styles.userAvatar}
-                  />
+                  <Avatar size="default" icon={<UserOutlined />} className={styles.userAvatar} />
                 </Tooltip>
               ) : (
-                <Avatar 
-                  size={collapsed ? 'default' : 'large'} 
+                <Avatar
+                  size={collapsed ? "default" : "large"}
                   icon={<UserOutlined />}
                   className={styles.userAvatar}
                 />
@@ -127,25 +136,26 @@ export const Sidebar: React.FC<SidebarProps> = ({ collapsed, onCollapse }) => {
             mode="inline"
             className={styles.menu}
             onClick={handleMenuClick}
-            items={menuItems.map(item => ({
+            items={menuItems.map((item) => ({
               key: item.key,
               icon: item.icon,
               label: collapsed ? (
                 <Tooltip title={item.label} placement="right">
                   <span>{item.label}</span>
                 </Tooltip>
-              ) : item.label,
+              ) : (
+                item.label
+              ),
             }))}
           />
-          {/* КНОПКА ПЕРЕМЕЩЕНА ВНУТРЬ sidebarTop */}
-          <div className={styles.collapseButtonContainer}>
-            <Button 
-              type="text"
-              icon={collapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}
-              onClick={toggleSidebar}
-              className={styles.collapseButton}
-            />
-          </div>
+        </div>
+        <div className={styles.collapseButtonContainer}>
+          <Button
+            type="text"
+            icon={collapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}
+            onClick={toggleSidebar}
+            className={styles.collapseButton}
+          />
         </div>
       </Sider>
     </div>

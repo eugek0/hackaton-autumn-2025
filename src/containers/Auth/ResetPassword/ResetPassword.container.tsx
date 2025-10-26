@@ -12,7 +12,7 @@ const ResetPasswordContainer = () => {
   const navigate = useNavigate();
   const [notification, context] = useNotification();
 
-  const [resetPassword] = useResetPasswordMutation();
+  const [resetPassword, {isLoading}] = useResetPasswordMutation();
 
   const handleResetPassword = async () => {
     await form.validateFields();
@@ -24,7 +24,7 @@ const ResetPasswordContainer = () => {
     }
 
     if (params.token) {
-      await resetPassword({ password: values.password, activation_link: params.token });
+      await resetPassword({ new_password: values.password, token: params.token });
       navigate("/auth/login");
     }
   };
@@ -32,7 +32,7 @@ const ResetPasswordContainer = () => {
   return (
     <>
       {context}
-      <ResetPasswordComponent form={form} handleResetPassword={handleResetPassword} />
+      <ResetPasswordComponent form={form} handleResetPassword={handleResetPassword} isLoading={isLoading} />
     </>
   );
 };

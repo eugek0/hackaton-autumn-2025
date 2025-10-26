@@ -10,8 +10,12 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@ant-design/icons": "5.x",
     "@reduxjs/toolkit": "^2.9.2",
+    "@types/lodash": "^4.17.20",
     "antd": "^5.27.6",
+    "dayjs": "^1.11.18",
+    "lodash": "^4.17.21",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
     "react-google-charts": "^5.2.1",
