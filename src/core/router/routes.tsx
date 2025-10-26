@@ -11,7 +11,6 @@ import {
   DASHBOARD_ROUTE,
   DIRECTORIES_ROUTE,
   LOGIN_ROUTE,
-  PROFILE_ROUTE,
   PROJECTS_ROUTE,
   REGISTRATION_ROUTE,
   RESET_PASSWORD_ROUTE,
@@ -68,10 +67,6 @@ export const authRoutes: RouteObject[] = [
         <DirectoriesContainer />
       </Layout>
     ),
-  },
-  {
-    path: PROFILE_ROUTE,
-    element: <Layout>fff</Layout>,
   },
   {
     path: PROJECTS_ROUTE,

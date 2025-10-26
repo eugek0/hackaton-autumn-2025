@@ -11,7 +11,7 @@ import {
 import { useAppSelector } from "@/core/hooks";
 import { useNavigate, useLocation } from "react-router-dom";
 import styles from "./sidebar.module.scss";
-import { DASHBOARD_ROUTE, DIRECTORIES_ROUTE, PROFILE_ROUTE } from "@/utils/routes";
+import { DASHBOARD_ROUTE, DIRECTORIES_ROUTE } from "@/utils/routes";
 
 const { Sider } = Layout;
 const { Text } = Typography;
@@ -22,7 +22,7 @@ interface SidebarProps {
 }
 
 export const Sidebar: React.FC<SidebarProps> = ({ collapsed, onCollapse }) => {
-  const profile = useAppSelector(state => state.auth.profile);
+  const profile = useAppSelector((state) => state.auth.profile);
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -33,8 +33,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ collapsed, onCollapse }) => {
   const getSelectedKey = () => {
     const path = location.pathname;
     if (path === "/" || path === DASHBOARD_ROUTE) return ["1"];
-    if (path ===DIRECTORIES_ROUTE) return ["3"];
-    if (path === PROFILE_ROUTE) return ["4"];
+    if (path === DIRECTORIES_ROUTE) return ["3"];
     return ["1"];
   };
 
@@ -42,31 +41,14 @@ export const Sidebar: React.FC<SidebarProps> = ({ collapsed, onCollapse }) => {
     {
       key: "1",
       icon: <DashboardOutlined />,
-      label: (
-        <span className={styles.menuItemText}>
-          Дашборд
-        </span>
-      ),
+      label: <span className={styles.menuItemText}>Дашборд</span>,
       path: DASHBOARD_ROUTE,
-    },{
+    },
+    {
       key: "3",
       icon: <AuditOutlined />,
-      label: (
-        <span className={styles.menuItemText}>
-          Справочники
-        </span>
-      ),
+      label: <span className={styles.menuItemText}>Справочники</span>,
       path: DIRECTORIES_ROUTE,
-    }, 
-    {
-      key: "4",
-      icon: <UserOutlined />,
-      label: (
-        <span className={styles.menuItemText}>
-          Профиль
-        </span>
-      ),
-      path: PROFILE_ROUTE,
     },
   ];
 

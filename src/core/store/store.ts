@@ -6,7 +6,7 @@ import { projectsApi } from "@/containers/Projects/api";
 import { servicesCategoryApi } from "@/components/Directories/Modals/ServiceCategoryModal/api";
 import { directoryApi } from "@/containers/Directories/api";
 import { serviceApi } from "@/components/Directories/Modals/ServiceModal/api";
-import { dashboardApi } from "@/api/dashboardApi";
+import { dashboardApi } from "@/components/Dashboard/dashboardApi";
 
 export const store = configureStore({
   reducer,

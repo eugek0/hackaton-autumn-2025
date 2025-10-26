@@ -6,7 +6,7 @@ import { authApi } from "@/containers/Auth/api";
 import { authSlice } from "@/containers/Auth/slice";
 import { directoryApi } from "@/containers/Directories/api";
 import { projectsApi } from "@/containers/Projects/api";
-import { dashboardApi } from "@/api/dashboardApi";
+import { dashboardApi } from "@/components/Dashboard/dashboardApi";
 
 export const reducer = combineReducers({
   auth: authSlice.reducer, // имя в state будет state.auth
