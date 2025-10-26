@@ -41,7 +41,11 @@ export const fetchMainBaseQuery =
     let result = await baseQuery(updatedArgs, api, extraOptions);
 
     if (result.error && result.error.status === 401) {
-      const refreshResponse = await baseQuery(`${AUTH_BASE_URL}/auth/refresh`, api, extraOptions);
+      const refreshResponse = await baseQuery(
+        { url: `${AUTH_BASE_URL}/auth/refresh`, method: "POST" },
+        api,
+        extraOptions
+      );
       if (!refreshResponse.error) {
         const data = refreshResponse.data as RefreshResponse;
         localStorage.setItem("refreshToken", data.refresh_token);

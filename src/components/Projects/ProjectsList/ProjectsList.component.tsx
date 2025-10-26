@@ -6,6 +6,8 @@ import { PlusOutlined } from "@ant-design/icons";
 
 export const ProjectList: FC<ProjectsListProps> = ({
   onAddClick,
+  onEditClick,
+  onDeleteClick,
   projects,
   ...props
 }) => {
@@ -18,7 +20,11 @@ export const ProjectList: FC<ProjectsListProps> = ({
         dataSource={projects}
         renderItem={(project) => (
           <List.Item>
-            <ProjectCardContainer project={project} />
+            <ProjectCardContainer
+              onDeleteClick={onDeleteClick}
+              onEditClick={onEditClick}
+              project={project}
+            />
           </List.Item>
         )}
         {...props}

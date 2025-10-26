@@ -6,6 +6,7 @@ import styles from "./styles.module.scss";
 import { REQUIRED_RULE } from "@/core/constants/form.constants";
 import { FINANCIAL_RULE } from "../FinancialData/constants";
 import { FORM_INITIAL_VALUES, PROJECT_SELECT_PROPS } from "./constants";
+import dayjs from "dayjs";
 
 export const ProjectModal: FC<ProjectModalProps> = ({ options, form, hidden, ...props }) => {
   return (
@@ -63,7 +64,12 @@ export const ProjectModal: FC<ProjectModalProps> = ({ options, form, hidden, ...
                   </div>
 
                   <div>
-                    <Form.Item<ProjectModalFields> name="realization_year" label="Год реализации">
+                    <Form.Item<ProjectModalFields>
+                      name="realization_year"
+                      label="Год реализации"
+                      getValueProps={(value) => ({ value: value && dayjs(Number(value)) })}
+                      normalize={(value) => value && `${dayjs(value).valueOf()}`}
+                    >
                       <DatePicker picker="year" />
                     </Form.Item>
                     <Form.Item<ProjectModalFields>
